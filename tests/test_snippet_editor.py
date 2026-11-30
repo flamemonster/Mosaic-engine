@@ -129,7 +129,8 @@ def test_snippet_item_click_inserts_at_cursor():
     items = dict(panel._snippet_item_rects)
     assert items
 
-    name, rect = next(iter(items.items()))
+    name = "Button click handler"
+    rect = items[name]
     _click(panel, surf, (rect.centerx, rect.centery))
     assert panel._snippets_open is False
     assert panel.lines[0] == "def on_start():"         # original preserved

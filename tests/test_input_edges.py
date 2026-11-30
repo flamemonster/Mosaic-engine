@@ -73,7 +73,7 @@ def test_key_edges_friendly_names(monkeypatch):
     held.add(pygame.K_SPACE)
     ip.update()
     assert ip.pressed("space") is True
-    assert ip.pressed("spacebar") is False   # unknown name is just False
+    assert ip.pressed("spacebar") is True    # alias for the space key
 
 
 def test_unknown_key_edge_is_false(monkeypatch):

@@ -109,11 +109,14 @@ def test_candidates_match_brute_force_aabb():
 
 
 def test_active_pairs_match_brute_force_after_updates():
-    """end-to-end: _active_pairs after real engine updates must equal the
-    brute-force pair set computed on the same post-update positions."""
+    """The active set records overlaps detected before dynamic push-out.
+    Disable that response here so the brute-force comparison uses those same
+    positions instead of comparing pre-resolution contacts to post-resolution
+    geometry."""
     eng = PhysicsEngine()
     eng.start()
     eng.broadphase_cell = 32.0
+    eng._resolve_dynamic_pairs = lambda *args: None
     rnd = random.Random(42)
     for _ in range(10):
         w = _random_world(rnd, count=60, spread=800.0)

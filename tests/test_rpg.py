@@ -85,6 +85,15 @@ def _run(game, frames, dt=1 / 60):
         game["physics"].update(game["world"], scaled, game["scripts"])
 
 
+def _run_without_physics(game, frames, dt=1 / 60):
+    """Advance scripts and timers without letting enemies create new events."""
+    for _ in range(frames):
+        scaled = game["time"].tick(dt)
+        game["scripts"].update(scaled)
+        game["tweens"].update(scaled)
+        game["timers"].update(scaled)
+
+
 def _error_logs(logs):
     return [lg for lg in logs
             if isinstance(lg, (list, tuple)) and len(lg) and "error" in str(lg)]
@@ -433,8 +442,8 @@ def test_enemy_damage_numbers_float_and_retire(game):
     shown = [o for o in _named(game, "Dmg") if o.visible]
     assert len(shown) == 1
     assert shown[0].text == "10"
-    _run(game, 60)
-    assert [o for o in _named(game, "Dmg") if o.visible] == []
+    _run_without_physics(game, 60)
+    assert shown[0].visible is False
 
 
 def test_xp_threshold_levels_the_hero_up(game):

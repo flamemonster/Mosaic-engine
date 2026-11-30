@@ -1,6 +1,6 @@
 """Tests for the TurboRoad top-down arcade car game (build_car.py)."""
 
-import os
+import json
 
 import build_car
 from objects import Part
@@ -10,9 +10,16 @@ from world import World
 PROJECT_NAME = "TurboRoad"
 
 
-def test_car_project_file_exists():
-    path = os.path.join("projects", PROJECT_NAME + ".json")
-    assert os.path.exists(path)
+def test_car_project_builds_and_loads(tmp_path):
+    path = tmp_path / (PROJECT_NAME + ".json")
+    built = build_car.build_world()
+    built.save(str(path))
+
+    data = json.loads(path.read_text())
+    assert any(obj["name"] == "Car" for obj in data["objects"])
+    loaded = World()
+    assert loaded.load(str(path))
+    assert any(obj.name == "Car" for obj in loaded.objects)
 
 
 def test_car_world_has_car_ground_and_no_avatar_player():
