@@ -1,0 +1,102 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 81,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Part",
+      "id": 82,
+      "name": "enemtemp",
+      "x": 30.382293762575458,
+      "y": 544.2434607645876,
+      "width": 53.0140845070423,
+      "height": 48.37625754527164,
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [
+        {
+          "comp_type": "Script",
+          "name": "Script",
+          "enabled": true,
+          "script": "SPEED = 200\n    \ndef on_update(dt):\n    if self.name != 'enemtemp':\n        mousevec = Vector2(input.mouse_x, input.mouse_y)\n        enemvec = Vector2(self.x,self.y)\n        \n        dist = mousevec-enemvec\n        dir = dist.normalized()\n        \n        self.x += dir.x*SPEED*dt\n        self.y += dir.y*SPEED*dt",
+          "props": {}
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    }
+  ],
+  "world_scripts": [
+    {
+      "name": "WorldScript1",
+      "script": "def on_global_click(button,x,y):\n    spawn('enemtemp',x,y)",
+      "enabled": true
+    }
+  ],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0
+}

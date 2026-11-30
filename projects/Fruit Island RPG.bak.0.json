@@ -1,0 +1,126 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 20,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "UIInput",
+      "id": 13,
+      "name": "Input1",
+      "x": 73.6231884057982,
+      "y": 101.62801932367596,
+      "width": 564.2898550724638,
+      "height": 49.47665056360266,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        30,
+        30,
+        40
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "input_type": "text",
+      "value": "",
+      "placeholder": "Enter text...",
+      "max_length": 64,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "focus_color": [
+        0,
+        120,
+        212
+      ],
+      "on_change_fn": "on_input_change",
+      "on_submit_fn": "on_input_submit"
+    }
+  ],
+  "world_scripts": [
+    {
+      "name": "WorldScript1",
+      "script": "def on_update(dt):\n    input_box = world.find('Input1')\n    if input_box:\n        print(input_box.value)",
+      "enabled": true
+    }
+  ],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12
+}

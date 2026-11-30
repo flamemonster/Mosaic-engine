@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "Profile 1": {
+      "zoom in": [
+        {
+          "type": "mouse_button",
+          "button": 4
+        }
+      ],
+      "zoom out": [
+        {
+          "type": "mouse_button",
+          "button": 5
+        }
+      ]
+    }
+  },
+  "active_profile": "Profile 1"
+}

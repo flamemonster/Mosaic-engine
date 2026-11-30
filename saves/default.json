@@ -1,0 +1,15 @@
+{
+  "__save_format__": "gameengine-save-v1",
+  "version": 0,
+  "data": {
+    "platformer_highscore": 240,
+    "heist_best": 2371,
+    "high_score": 75,
+    "gloamreach_best_time": 23.94999999999992,
+    "echoes_best_level": 3,
+    "fractured_best_level": 4,
+    "feature_frontier_best": 225,
+    "bvb_last": 11,
+    "bvb_rematch": false
+  }
+}

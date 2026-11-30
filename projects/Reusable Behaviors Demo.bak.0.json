@@ -1,0 +1,821 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 3,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Part",
+      "id": 4,
+      "name": "Background",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1020.0,
+      "height": 628.0,
+      "color": [
+        21,
+        28,
+        42
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": -100,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 1,
+      "name": "Title",
+      "x": 38.0,
+      "y": 25.0,
+      "width": 800.0,
+      "height": 42.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        237,
+        198,
+        118
+      ],
+      "text": "REUSABLE BEHAVIORS",
+      "font_size": 29,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 2,
+      "name": "Instructions",
+      "x": 40.0,
+      "y": 72.0,
+      "width": 920.0,
+      "height": 32.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        192,
+        208,
+        230
+      ],
+      "text": "These three objects all run game_behaviors/Spin.py, with a different speed each.",
+      "font_size": 17,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "Part",
+      "id": 5,
+      "name": "Slow Spinner",
+      "x": 159.0,
+      "y": 242.0,
+      "width": 112.0,
+      "height": 112.0,
+      "color": [
+        98,
+        192,
+        255
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {
+        "spin_speed": {
+          "value": 30.0,
+          "type": "float",
+          "label": "Spin Speed (deg/s)",
+          "default": 60.0,
+          "networked": false
+        }
+      },
+      "components": [
+        {
+          "comp_type": "Behavior",
+          "name": "Behavior",
+          "enabled": true,
+          "behavior_name": "Spin"
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "triangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 3,
+      "name": "Slow Spinner Label",
+      "x": 115.0,
+      "y": 383.0,
+      "width": 200.0,
+      "height": 26.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        98,
+        192,
+        255
+      ],
+      "text": "Slow Spinner",
+      "font_size": 18,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 4,
+      "name": "Slow Spinner Speed",
+      "x": 115.0,
+      "y": 411.0,
+      "width": 200.0,
+      "height": 24.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        174,
+        190,
+        214
+      ],
+      "text": "30 degrees / second",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "Part",
+      "id": 6,
+      "name": "Medium Spinner",
+      "x": 454.0,
+      "y": 242.0,
+      "width": 112.0,
+      "height": 112.0,
+      "color": [
+        255,
+        177,
+        91
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {
+        "spin_speed": {
+          "value": 90.0,
+          "type": "float",
+          "label": "Spin Speed (deg/s)",
+          "default": 60.0,
+          "networked": false
+        }
+      },
+      "components": [
+        {
+          "comp_type": "Behavior",
+          "name": "Behavior",
+          "enabled": true,
+          "behavior_name": "Spin"
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "triangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 5,
+      "name": "Medium Spinner Label",
+      "x": 410.0,
+      "y": 383.0,
+      "width": 200.0,
+      "height": 26.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        255,
+        177,
+        91
+      ],
+      "text": "Medium Spinner",
+      "font_size": 18,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 6,
+      "name": "Medium Spinner Speed",
+      "x": 410.0,
+      "y": 411.0,
+      "width": 200.0,
+      "height": 24.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        174,
+        190,
+        214
+      ],
+      "text": "90 degrees / second",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "Part",
+      "id": 7,
+      "name": "Fast Spinner",
+      "x": 749.0,
+      "y": 242.0,
+      "width": 112.0,
+      "height": 112.0,
+      "color": [
+        190,
+        145,
+        255
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {
+        "spin_speed": {
+          "value": 180.0,
+          "type": "float",
+          "label": "Spin Speed (deg/s)",
+          "default": 60.0,
+          "networked": false
+        }
+      },
+      "components": [
+        {
+          "comp_type": "Behavior",
+          "name": "Behavior",
+          "enabled": true,
+          "behavior_name": "Spin"
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "triangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 7,
+      "name": "Fast Spinner Label",
+      "x": 705.0,
+      "y": 383.0,
+      "width": 200.0,
+      "height": 26.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        190,
+        145,
+        255
+      ],
+      "text": "Fast Spinner",
+      "font_size": 18,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 8,
+      "name": "Fast Spinner Speed",
+      "x": 705.0,
+      "y": 411.0,
+      "width": 200.0,
+      "height": 24.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        174,
+        190,
+        214
+      ],
+      "text": "180 degrees / second",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 9,
+      "name": "HowTo",
+      "x": 40.0,
+      "y": 500.0,
+      "width": 920.0,
+      "height": 44.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        177,
+        195,
+        219
+      ],
+      "text": "To reuse it: add a Behavior component, set Behavior Asset to Spin, then tune Spin Speed under Script Properties.",
+      "font_size": 15,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 10,
+      "name": "EditTip",
+      "x": 40.0,
+      "y": 558.0,
+      "width": 920.0,
+      "height": 24.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        122,
+        143,
+        171
+      ],
+      "text": "Edit game_behaviors/Spin.py once; every attached object hot-reloads the shared script.",
+      "font_size": 13,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    }
+  ],
+  "world_scripts": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 0.0,
+  "gravity_x": 0.0,
+  "use_player_avatar": null,
+  "avatar_animations": []
+}

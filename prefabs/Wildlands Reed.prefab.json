@@ -1,0 +1,45 @@
+{
+  "name": "Wildlands Reed",
+  "root": {
+    "type": "Sprite",
+    "id": 9,
+    "name": "ReedTpl",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 12.0,
+    "height": 26.0,
+    "color": [
+      240,
+      240,
+      240
+    ],
+    "rotation": 0.0,
+    "visible": true,
+    "z_index": 10,
+    "y_sorted": true,
+    "locked": false,
+    "physics_enabled": false,
+    "collidable": false,
+    "script": "",
+    "props": {},
+    "components": [],
+    "prefab_name": null,
+    "prefab_overrides": {},
+    "prefab_member_key": null,
+    "prefab_member_map": {},
+    "children": [],
+    "child_local": {},
+    "image_path": "assets\\sprites\\wildlands\\reed.png",
+    "animator": {
+      "clips": {},
+      "current_clip": null,
+      "flip_h": false,
+      "flip_v": false
+    },
+    "flip_h": false,
+    "flip_v": false,
+    "offset_x": 0.0,
+    "offset_y": 0.0
+  },
+  "members": {}
+}

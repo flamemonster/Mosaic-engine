@@ -1,0 +1,896 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 16,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "UIButton",
+      "id": 157,
+      "name": "0",
+      "x": 20.0,
+      "y": 240.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "0",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 158,
+      "name": "1",
+      "x": 140.0,
+      "y": 240.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "1",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 159,
+      "name": "2",
+      "x": 260.0,
+      "y": 240.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "2",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 160,
+      "name": "3",
+      "x": 380.0,
+      "y": 240.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "3",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 161,
+      "name": "4",
+      "x": 500.0,
+      "y": 240.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "4",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 162,
+      "name": "5",
+      "x": 20.0,
+      "y": 360.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "5",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 163,
+      "name": "6",
+      "x": 140.0,
+      "y": 360.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "6",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 164,
+      "name": "7",
+      "x": 260.0,
+      "y": 360.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "7",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 165,
+      "name": "8",
+      "x": 380.0,
+      "y": 360.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "8",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIButton",
+      "id": 166,
+      "name": "9",
+      "x": 500.0,
+      "y": 360.0,
+      "width": 70.0,
+      "height": 70.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "9",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    },
+    {
+      "type": "UIInput",
+      "id": 167,
+      "name": "Input1",
+      "x": 20.0,
+      "y": 80.0,
+      "width": 559.9839034205231,
+      "height": 87.87927565392357,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "def on_input_submit(name, value):\n    emit('submit', value)",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        30,
+        30,
+        40
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "",
+      "font_size": 20,
+      "font_name": "Comic Sans MS",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "input_type": "text",
+      "value": "",
+      "placeholder": "-->",
+      "max_length": 64,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "focus_color": [
+        0,
+        120,
+        212
+      ],
+      "on_change_fn": "on_input_change",
+      "on_submit_fn": "on_input_submit"
+    },
+    {
+      "type": "UIPanel",
+      "id": 168,
+      "name": "history",
+      "x": 619.7142857142873,
+      "y": 8.028169014084519,
+      "width": 396.8028169014084,
+      "height": 614.9175050301812,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        22,
+        22,
+        30
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 6,
+      "border_color": [
+        70,
+        70,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 230,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "title": "Panel1",
+      "title_color": [
+        35,
+        35,
+        55
+      ],
+      "draggable": true,
+      "closeable": false,
+      "padding": 8,
+      "gap": 6,
+      "layout": "free",
+      "show_shadow": true,
+      "clip_children": true,
+      "children": []
+    }
+  ],
+  "world_scripts": [
+    {
+      "name": "WorldScript1",
+      "script": "OPERATIONS = ['+', '-', '/', '*']\n\n\ndef filter(value):\n    number = ''\n    result = []\n    value1 = value + '='\n    for char in value1:\n        if char == '=':\n            result.append(number)\n            break\n        elif char in OPERATIONS:\n            result.append(number)\n            number = ''\n            result.append(char)\n        else:\n            number += char\n    return result\n            \n    \ndef on_submit(inputtext):\n    filtered = filter(inputtext)\n    print(filtered)",
+      "enabled": true
+    }
+  ],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0
+}

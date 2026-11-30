@@ -1,0 +1,152 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 6,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Part",
+      "id": 7,
+      "name": "player",
+      "x": 460.0,
+      "y": 289.0,
+      "width": 112.40241448692154,
+      "height": 167.1529175050302,
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [
+        {
+          "comp_type": "Script",
+          "name": "Script",
+          "enabled": true,
+          "script": "# Script for player\n#\n# LIFECYCLE:\n#   on_start()                       \u2014 runs once when Play is pressed\n#   on_update(dt)                    \u2014 runs every frame\n#   on_keydown(key)                  \u2014 key just pressed\n#   on_collision_enter(other, side)  \u2014 first frame touching an object\n#   on_collision_exit(other, side)   \u2014 first frame after leaving\n#\n# GLOBALS:\n#   self, world, input, math, prop(), tween(), tween_cancel()\n\nSPEED = 200\n\ndef on_start():\n    pass\n\ndef on_update(dt):\n    if input.key(\"right\"): self.x += SPEED * dt\n    if input.key(\"left\"):  self.x -= SPEED * dt\n    if input.key(\"up\"):    self.y -= SPEED * dt\n    if input.key(\"down\"):  self.y += SPEED * dt\n\ndef on_keydown(key):\n    pass\n\ndef on_collision_enter(other, side):\n    pass\n",
+          "props": {}
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    }
+  ],
+  "world_scripts": [],
+  "behaviors": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0,
+  "gravity_x": 0.0,
+  "use_player_avatar": null,
+  "avatar_animations": [
+    {
+      "name": "Idle",
+      "duration": 1.0,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0.0,
+          "pose": {
+            "head": 0.0,
+            "upper_torso": 0.0,
+            "lower_torso": 0.0,
+            "left_upper_arm": 0.0,
+            "left_lower_arm": 0.0,
+            "left_hand": 0.0,
+            "right_upper_arm": 0.0,
+            "right_lower_arm": 0.0,
+            "right_hand": 0.0,
+            "left_upper_leg": 0.0,
+            "left_lower_leg": 0.0,
+            "left_foot": 0.0,
+            "right_upper_leg": 0.0,
+            "right_lower_leg": 0.0,
+            "right_foot": 0.0
+          }
+        },
+        {
+          "time": 1.0,
+          "pose": {
+            "head": 0.0,
+            "upper_torso": 0.0,
+            "lower_torso": 0.0,
+            "left_upper_arm": 0.0,
+            "left_lower_arm": 0.0,
+            "left_hand": 0.0,
+            "right_upper_arm": 0.0,
+            "right_lower_arm": 0.0,
+            "right_hand": 0.0,
+            "left_upper_leg": 0.0,
+            "left_lower_leg": 0.0,
+            "left_foot": 0.0,
+            "right_upper_leg": 0.0,
+            "right_lower_leg": 0.0,
+            "right_foot": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "translations": {}
+}

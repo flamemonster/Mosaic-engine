@@ -1,0 +1,127 @@
+{
+  "name": "Wildlands Hero",
+  "root": {
+    "type": "Sprite",
+    "id": 3,
+    "name": "Hero",
+    "x": 773.0,
+    "y": 513.0,
+    "width": 22.0,
+    "height": 30.0,
+    "color": [
+      240,
+      240,
+      240
+    ],
+    "rotation": 0.0,
+    "visible": true,
+    "z_index": 10,
+    "y_sorted": true,
+    "locked": false,
+    "physics_enabled": false,
+    "collidable": true,
+    "script": "\n# \u2500\u2500 Hero \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Momentum movement (accelerate, coast, then stop), a 3-direction walk cycle,\n# a sword arc on Space, and a dodge-roll on Shift that grants i-frames. Every\n# impact throws juice: a rotating slash, floating numbers, a particle burst\n# and a camera shake.\n\nACCEL = 1500.0         # px/s^2 of shove while a key is held\nFRICTION = 11.0        # how fast you coast to a stop (exponential)\nSPEED = 190.0          # soft cap on run speed\nIFRAME = 0.6\nCONTACT_DMG = 9\nREGEN = 2.5\n\nATK_RANGE = 50.0\nATK_HALF_ARC = 1.25    # radians either side of facing\nATK_DMG = 14\nATK_CD = 0.34\nATK_TIME = 0.16        # how long the swing roots you\n\nROLL_SPEED = 470.0\nROLL_TIME = 0.22       # i-frames last exactly this long\nROLL_CD = 0.7\n\nTAU = 6.2831853\nPI = 3.1415926\n\nvx = 0.0\nvy = 0.0\nface_x = 0.0\nface_y = 1.0\ndirn = \"down\"\niframe = 0.0\nwalk_t = 0.0\natk_cd = 0.0\natk_t = 0.0\nroll_cd = 0.0\nroll_t = 0.0\nroll_x = 0.0\nroll_y = 0.0\n\n\ndef on_start():\n    global vx, vy, face_x, face_y, dirn, iframe, walk_t\n    global atk_cd, atk_t, roll_cd, roll_t, roll_x, roll_y\n    vx = 0.0\n    vy = 0.0\n    face_x = 0.0\n    face_y = 1.0\n    dirn = \"down\"\n    iframe = 0.0\n    walk_t = 0.0\n    atk_cd = 0.0\n    atk_t = 0.0\n    roll_cd = 0.0\n    roll_t = 0.0\n    roll_x = 0.0\n    roll_y = 0.0\n    if not game.has(\"max_hp\"):\n        game.set(\"max_hp\", 100)\n    if not game.has(\"hp\"):\n        game.set(\"hp\", 100)\n    self.animator.play(\"walk_down\")\n\n\ndef _kill(o):\n    def _f():\n        destroy(o)\n    return _f\n\n\ndef _float(x, y, txt, col):\n    lb = spawn(\"FloatTpl\", x, y)\n    if lb is None:\n        return\n    lb.text = txt\n    lb.text_color = col\n    tween(lb, \"y\", y - 26.0, 0.7, \"ease_out\")\n    after(0.7, _kill(lb))\n\n\ndef _burst(x, y, col, n, reach):\n    for i in range(n):\n        ang = TAU * i / n\n        p = world.create_part(x, y, 5, 5, name=\"Spark\", color=col,\n                              shape=\"circle\", collidable=False,\n                              z_index=30)\n        if p is None:\n            continue\n        tween(p, \"x\", x + math.cos(ang) * reach, 0.32, \"ease_out\")\n        tween(p, \"y\", y + math.sin(ang) * reach, 0.32, \"ease_out\")\n        tween(p, \"width\", 1.0, 0.32, \"ease_out\")\n        tween(p, \"height\", 1.0, 0.32, \"ease_out\")\n        after(0.32, _kill(p))\n\n\ndef _shake(amount):\n    cam = world.find(\"Camera\")\n    if cam is not None:\n        cam.shake(amount, 0.18)\n\n\ndef _face_clip():\n    if dirn == \"side\":\n        self.animator.play(\"walk_side\")\n        self.animator.set_flip(face_x < 0.0, False)\n    else:\n        self.animator.play(\"walk_\" + dirn)\n\n\ndef _swing():\n    global atk_cd, atk_t\n    atk_cd = ATK_CD\n    atk_t = ATK_TIME\n    dmg = int(game.get(\"atk_dmg\", ATK_DMG))\n    aim = math.atan2(face_y, face_x)\n    sl = spawn(\"SlashTpl\", self.center_x + face_x * 16.0,\n               self.center_y + face_y * 16.0)\n    if sl is not None:\n        sl.rotation = math.degrees(aim)\n        tween(sl, \"width\", 60.0, 0.16, \"ease_out\")\n        tween(sl, \"height\", 60.0, 0.16, \"ease_out\")\n        after(0.16, _kill(sl))\n    _shake(5)\n\n    # Everything the sword can reach: every live slime, plus the boss if it's\n    # out there. Each target owns its own hurt/death reaction \u2014 we announce.\n    targets = []\n    for key in list(game.get(\"slimes\", {}).keys()):\n        s = world.find(game.get(\"slimes\", {})[key])\n        if s is not None:\n            targets.append((s, \"slime_hit\"))\n    bname = game.get(\"boss\")\n    if bname:\n        b = world.find(bname)\n        if b is not None:\n            targets.append((b, \"boss_hit\"))\n\n    landed = False\n    for s, ev in targets:\n        dx = s.center_x - self.center_x\n        dy = s.center_y - self.center_y\n        d = math.sqrt(dx * dx + dy * dy)\n        if d > ATK_RANGE or d < 0.01:\n            continue\n        diff = (math.atan2(dy, dx) - aim + PI) % TAU - PI\n        if abs(diff) > ATK_HALF_ARC:\n            continue\n        landed = True\n        kx = dx / d\n        ky = dy / d\n        emit(ev, s.name, dmg, kx, ky)\n        _burst(s.center_x, s.center_y, (176, 244, 186), 6, 18.0)\n        _float(s.center_x, s.center_y - 18.0, \"-\" + str(dmg), (255, 236, 150))\n    if landed:\n        _shake(7)\n\n\ndef on_update(dt):\n    global vx, vy, face_x, face_y, dirn, iframe, walk_t\n    global atk_cd, atk_t, roll_cd, roll_t, roll_x, roll_y\n    if game.get(\"dead\", False):\n        return\n\n    iframe = max(0.0, iframe - dt)\n    atk_cd = max(0.0, atk_cd - dt)\n    roll_cd = max(0.0, roll_cd - dt)\n    atk_t = max(0.0, atk_t - dt)\n\n    ix = 0.0\n    iy = 0.0\n    if input.key(\"left\") or input.key(\"a\"):\n        ix -= 1.0\n    if input.key(\"right\") or input.key(\"d\"):\n        ix += 1.0\n    if input.key(\"up\") or input.key(\"w\"):\n        iy -= 1.0\n    if input.key(\"down\") or input.key(\"s\"):\n        iy += 1.0\n    mag = math.sqrt(ix * ix + iy * iy)\n    if mag > 0.0:\n        ix /= mag\n        iy /= mag\n\n    if input.pressed(\"space\") and atk_cd <= 0.0 and roll_t <= 0.0:\n        _swing()\n    if input.pressed(\"shift\") and roll_t <= 0.0 and roll_cd <= 0.0:\n        if mag > 0.0:\n            roll_x = ix\n            roll_y = iy\n        else:\n            roll_x = face_x\n            roll_y = face_y\n        roll_t = ROLL_TIME\n        roll_cd = ROLL_CD\n\n    if roll_t > 0.0:\n        roll_t = max(0.0, roll_t - dt)\n        vx = roll_x * ROLL_SPEED\n        vy = roll_y * ROLL_SPEED\n        iframe = IFRAME            # untouchable through the roll\n        self.rotation += 360.0 * dt\n        walk_t += dt * 9.0\n    else:\n        if mag > 0.0 and atk_t <= 0.0:\n            face_x = ix\n            face_y = iy\n            dirn = \"side\" if abs(ix) > abs(iy) else (\"up\" if iy < 0.0 else \"down\")\n            vx += ix * ACCEL * dt\n            vy += iy * ACCEL * dt\n            walk_t += dt * 7.0\n        cap = game.get(\"move_speed\", SPEED)\n        sp = math.sqrt(vx * vx + vy * vy)\n        if sp > cap:\n            vx = vx / sp * cap\n            vy = vy / sp * cap\n        damp = 1.0 / (1.0 + FRICTION * dt)\n        vx *= damp\n        vy *= damp\n        if mag == 0.0 and sp < 6.0:\n            vx = 0.0\n            vy = 0.0\n        self.rotation *= 0.82\n\n    self.move_actor(vx * dt, vy * dt)\n\n    # Animation: the walk cycle freezes on frame 0 when standing still.\n    if roll_t > 0.0:\n        self.animator.stop()\n    elif math.sqrt(vx * vx + vy * vy) > 14.0:\n        _face_clip()\n    else:\n        _face_clip()\n        self.animator.set_frame(0)\n        self.animator.stop()\n\n    # Bumped by a slime \u2014 both sides are script-driven, so this is geometric.\n    if iframe <= 0.0:\n        for nm in self.get_touching():\n            boss = nm.startswith(\"Boss\")\n            if nm.startswith(\"Slime\") or boss:\n                cdmg = 18 if boss else game.get(\"contact_dmg\", CONTACT_DMG)\n                game.set(\"hp\", game.get(\"hp\", 100) - cdmg)\n                iframe = IFRAME\n                _shake(9 if boss else 6)\n                world.flash((255, 60, 60), 0.14, 90 if boss else 60)\n                _burst(self.center_x, self.center_y, (255, 120, 120), 5, 16.0)\n                _float(self.center_x, self.center_y - 22.0,\n                       \"-\" + str(cdmg), (255, 130, 130))\n                vx = -face_x * 220.0\n                vy = -face_y * 220.0\n                break\n\n    hp = game.get(\"hp\", 100)\n    mx = game.get(\"max_hp\", 100)\n    if iframe <= 0.0 and 0 < hp < mx:\n        game.set(\"hp\", min(mx, hp + REGEN * dt))\n\n    # Juice: a red wash + darkening vignette that grows as HP drops \u2014 the\n    # screen itself warns you you're close to death.\n    ratio = hp / mx if mx > 0 else 1.0\n    if ratio < 0.4:\n        world.tint((170, 0, 0), int((0.4 - ratio) / 0.4 * 70.0))\n        world.vignette(0.35 + (0.4 - ratio) / 0.4 * 0.45)\n    else:\n        world.tint((170, 0, 0), 0)\n        world.vignette(0.0)\n\n    if game.get(\"hp\", 100) <= 0:\n        game.set(\"hp\", 0)\n        game.set(\"dead\", True)\n        world.tint((120, 0, 0), 110)\n        world.vignette(0.85)\n        self.visible = False\n\n\ndef on_slime_died(x, y):\n    # The slime fires this just before it is destroyed.\n    _burst(x, y, (150, 220, 160), 8, 26.0)\n    game.set(\"toast\", \"+1 slime down\")\n    game.set(\"toast_t\", 1.3)\n",
+    "props": {},
+    "components": [],
+    "prefab_name": null,
+    "prefab_overrides": {},
+    "prefab_member_key": null,
+    "prefab_member_map": {},
+    "children": [],
+    "child_local": {},
+    "image_path": "assets\\sprites\\wildlands\\hero.png",
+    "animator": {
+      "clips": {
+        "walk_down": {
+          "name": "walk_down",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 9.0,
+          "loop": true
+        },
+        "walk_up": {
+          "name": "walk_up",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "frame_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 9.0,
+          "loop": true
+        },
+        "walk_side": {
+          "name": "walk_side",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\hero.png",
+            "frame_w": 22,
+            "frame_h": 30,
+            "cols": 4,
+            "rows": 3
+          },
+          "frame_indices": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 9.0,
+          "loop": true
+        }
+      },
+      "current_clip": "walk_down",
+      "flip_h": false,
+      "flip_v": false
+    },
+    "flip_h": false,
+    "flip_v": false,
+    "offset_x": 0.0,
+    "offset_y": 0.0
+  },
+  "members": {}
+}

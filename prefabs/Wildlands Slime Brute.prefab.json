@@ -1,0 +1,97 @@
+{
+  "name": "Wildlands Slime Brute",
+  "root": {
+    "type": "Sprite",
+    "id": 14,
+    "name": "BruteTpl",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 38.0,
+    "height": 28.0,
+    "color": [
+      240,
+      240,
+      240
+    ],
+    "rotation": 0.0,
+    "visible": true,
+    "z_index": 10,
+    "y_sorted": true,
+    "locked": false,
+    "physics_enabled": false,
+    "collidable": true,
+    "script": "\n# \u2500\u2500 Slime \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Hops on a looping squash/stretch cycle and chases the Hero when it has line\n# of sight. When it gets close it coils (a shivering telegraph) then lunges \u2014\n# readable, so the hit feels fair. The Hero announces the sword with\n# emit(\"slime_hit\", ...); this script owns the hurt-flash, knockback and the\n# particle puff on death. Stats are baked per variant (see _slime_script).\n\nHP = 64\nCHASE_SPEED = 58.0\nWANDER_SPEED = 24.0\nSIGHT = 235.0\nBUMP_DMG = 18\nKNOCK = 150.0\nXP = 26\nTEMPLATE = 'BruteTpl'   # the hidden template's name \u2014 it must not run as a live slime\n\nCOIL_RANGE = 96.0      # close enough to wind up a pounce\nCOIL_TIME = 0.34       # telegraph \u2014 the shiver before the leap\nLUNGE_TIME = 0.18\nLUNGE_SPEED = 235.0\nLUNGE_CD = 1.3\n\nhp = HP\nhit_cd = 0.0\nhurt_t = 0.0\nwob = 0.0\nphase = 0.0\nhome_x = 0.0\nhome_y = 0.0\nkvx = 0.0\nkvy = 0.0\nstate = 0              # 0 roam/chase, 1 coil, 2 lunge\nstate_t = 0.0\nlunge_cd = 0.0\nlx = 0.0\nly = 0.0\nalive = True\n\n\ndef on_start():\n    global hp, hit_cd, hurt_t, wob, phase, home_x, home_y, kvx, kvy\n    global state, state_t, lunge_cd, lx, ly, alive\n    if self.name == TEMPLATE:\n        alive = False          # the hidden template itself never acts\n        return\n    alive = True\n    hp = HP\n    hit_cd = 0.0\n    hurt_t = 0.0\n    wob = 0.0\n    phase = self.x * 0.017 + self.y * 0.031\n    home_x = self.x\n    home_y = self.y\n    kvx = 0.0\n    kvy = 0.0\n    state = 0\n    state_t = 0.0\n    lunge_cd = 0.0\n    lx = 0.0\n    ly = 0.0\n    self.animator.play(\"hop\")\n\n\ndef _sees(hero):\n    dx = hero.center_x - self.center_x\n    dy = hero.center_y - self.center_y\n    d = math.sqrt(dx * dx + dy * dy)\n    if d < 1.0 or d > SIGHT:\n        return False\n    # Solid tiles block the ray, so slimes can't see you through a lake or a\n    # cliff (props don't \u2014 they aren't collidable).\n    hit = world.raycast(self.center_x, self.center_y,\n                        dx / d, dy / d, d + 2.0, exclude=self)\n    if hit[0] is None:\n        return True\n    return hit[0].name == \"Hero\"\n\n\ndef _die():\n    emit(\"slime_died\", self.center_x, self.center_y)\n    game.set(\"xp\", game.get(\"xp\", 0) + XP)\n    destroy(self)\n\n\ndef on_slime_hit(name, dmg, kx, ky):\n    global hp, hurt_t, kvx, kvy, state\n    if not alive or name != self.name:\n        return\n    hp = hp - dmg\n    hurt_t = 0.14\n    state = 0              # a hit interrupts any wind-up\n    kvx = kx * KNOCK\n    kvy = ky * KNOCK\n    self.animator.play(\"hurt\")\n    if hp <= 0:\n        game.increment(\"kills\")\n        _die()\n\n\ndef on_update(dt):\n    global hit_cd, hurt_t, wob, kvx, kvy, hp\n    global state, state_t, lunge_cd, lx, ly\n    if not alive or game.get(\"dead\", False):\n        return\n    hit_cd = max(0.0, hit_cd - dt)\n    lunge_cd = max(0.0, lunge_cd - dt)\n    wob += dt\n    if hurt_t > 0.0:\n        hurt_t = max(0.0, hurt_t - dt)\n        if hurt_t == 0.0:\n            self.animator.play(\"hop\")\n\n    hero = world.find(\"Hero\")\n    if hero is None:\n        return\n\n    dx = hero.center_x - self.center_x\n    dy = hero.center_y - self.center_y\n    d = math.sqrt(dx * dx + dy * dy)\n    if d < 1e-6:\n        d = 1e-6\n\n    vx = 0.0\n    vy = 0.0\n    if hurt_t > 0.0:\n        # Recoil \u2014 steer nothing while the knockback plays out.\n        vx = kvx\n        vy = kvy\n        kvx *= 0.85\n        kvy *= 0.85\n    elif state == 2:\n        state_t -= dt\n        vx = lx * LUNGE_SPEED\n        vy = ly * LUNGE_SPEED\n        if state_t <= 0.0:\n            state = 0\n    elif state == 1:\n        state_t -= dt\n        vx = 0.0\n        vy = 0.0\n        self.rotation = math.sin(wob * 42.0) * 9.0     # the shiver\n        if state_t <= 0.0:\n            state = 2\n            state_t = LUNGE_TIME\n            lx = dx / d\n            ly = dy / d\n    else:\n        self.rotation *= 0.8\n        if _sees(hero) and d < SIGHT:\n            if d < COIL_RANGE and lunge_cd <= 0.0:\n                state = 1\n                state_t = COIL_TIME\n                lunge_cd = LUNGE_CD\n            else:\n                vx = dx / d * CHASE_SPEED\n                vy = dy / d * CHASE_SPEED\n        else:\n            # Wander in a slow circle; drift home when it strays too far.\n            hx = home_x - self.x\n            hy = home_y - self.y\n            if abs(hx) > 230 or abs(hy) > 230:\n                hd = math.sqrt(hx * hx + hy * hy)\n                vx = hx / hd * WANDER_SPEED\n                vy = hy / hd * WANDER_SPEED\n            else:\n                ang = phase + wob * 0.6\n                vx = math.cos(ang) * WANDER_SPEED\n                vy = math.sin(ang) * WANDER_SPEED\n\n    self.move_actor(vx * dt, vy * dt)\n\n    # Bump combat (the slime's half \u2014 the Hero's half lives in its script).\n    if hit_cd <= 0.0:\n        for nm in self.get_touching():\n            if nm == \"Hero\":\n                hp = hp - BUMP_DMG\n                hit_cd = 0.45\n                if hp <= 0:\n                    game.increment(\"kills\")\n                    _die()\n                break\n",
+    "props": {},
+    "components": [],
+    "prefab_name": null,
+    "prefab_overrides": {},
+    "prefab_member_key": null,
+    "prefab_member_map": {},
+    "children": [],
+    "child_local": {},
+    "image_path": "assets\\sprites\\wildlands\\slime.png",
+    "animator": {
+      "clips": {
+        "hop": {
+          "name": "hop",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\slime.png",
+            "frame_w": 26,
+            "frame_h": 20,
+            "cols": 5,
+            "rows": 1
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\slime.png",
+            "frame_w": 26,
+            "frame_h": 20,
+            "cols": 5,
+            "rows": 1
+          },
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8.0,
+          "loop": true
+        },
+        "hurt": {
+          "name": "hurt",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\slime.png",
+            "frame_w": 26,
+            "frame_h": 20,
+            "cols": 5,
+            "rows": 1
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\slime.png",
+            "frame_w": 26,
+            "frame_h": 20,
+            "cols": 5,
+            "rows": 1
+          },
+          "frame_indices": [
+            4
+          ],
+          "fps": 8.0,
+          "loop": false
+        }
+      },
+      "current_clip": "hop",
+      "flip_h": false,
+      "flip_v": false
+    },
+    "flip_h": false,
+    "flip_v": false,
+    "offset_x": 0.0,
+    "offset_y": 0.0
+  },
+  "members": {}
+}

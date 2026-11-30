@@ -1,0 +1,763 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 1,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Part",
+      "id": 2,
+      "name": "Valley",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1400.0,
+      "height": 850.0,
+      "color": [
+        28,
+        45,
+        57
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": -100,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 3,
+      "name": "Far Hills",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1400.0,
+      "height": 220.0,
+      "color": [
+        39,
+        65,
+        74
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": -90,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 4,
+      "name": "Road",
+      "x": 0.0,
+      "y": 505.0,
+      "width": 1400.0,
+      "height": 110.0,
+      "color": [
+        71,
+        66,
+        58
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": -80,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 5,
+      "name": "Guide",
+      "x": 325.0,
+      "y": 420.0,
+      "width": 36.0,
+      "height": 58.0,
+      "color": [
+        229,
+        182,
+        103
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 6,
+      "name": "Player",
+      "x": 450.0,
+      "y": 425.0,
+      "width": 36.0,
+      "height": 58.0,
+      "color": [
+        102,
+        184,
+        231
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "\ndef on_update(dt):\n    if world.input_locked:\n        return\n    dx = int(input.key(\"d\") or input.key(\"right\")) - int(input.key(\"a\") or input.key(\"left\"))\n    dy = int(input.key(\"s\") or input.key(\"down\")) - int(input.key(\"w\") or input.key(\"up\"))\n    if dx and dy:\n        dx *= 0.7071\n        dy *= 0.7071\n    self.x += dx * 190 * dt\n    self.y += dy * 190 * dt\n",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 7,
+      "name": "Gate",
+      "x": 930.0,
+      "y": 330.0,
+      "width": 54.0,
+      "height": 180.0,
+      "color": [
+        166,
+        143,
+        103
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 8,
+      "name": "Gate Glow",
+      "x": 945.0,
+      "y": 350.0,
+      "width": 24.0,
+      "height": 140.0,
+      "color": [
+        245,
+        206,
+        129
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 1,
+      "name": "Title",
+      "x": 30.0,
+      "y": 18.0,
+      "width": 680.0,
+      "height": 44.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        244,
+        215,
+        158
+      ],
+      "text": "CUTSCENE TIMELINE",
+      "font_size": 28,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 2,
+      "name": "Help",
+      "x": 32.0,
+      "y": 61.0,
+      "width": 880.0,
+      "height": 28.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        208,
+        221,
+        231
+      ],
+      "text": "Your avatar walks and waves. At the end, choose the bridge or forest path.",
+      "font_size": 16,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UILabel",
+      "id": 3,
+      "name": "Cutscene State",
+      "x": 32.0,
+      "y": 98.0,
+      "width": 760.0,
+      "height": 28.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        240,
+        190,
+        120
+      ],
+      "text": "CUTSCENE STARTING",
+      "font_size": 16,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false
+    },
+    {
+      "type": "UIPanel",
+      "id": 4,
+      "name": "DialoguePanel",
+      "x": 160.0,
+      "y": 482.0,
+      "width": 700.0,
+      "height": 112.0,
+      "visible": false,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        16,
+        22,
+        32
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 6,
+      "border_color": [
+        215,
+        174,
+        100
+      ],
+      "border_width": 2,
+      "alpha": 238,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "title": "",
+      "title_color": [
+        35,
+        35,
+        55
+      ],
+      "draggable": false,
+      "closeable": false,
+      "padding": 8,
+      "gap": 6,
+      "layout": "free",
+      "show_shadow": true,
+      "clip_children": true,
+      "children": [
+        "DialogueText"
+      ]
+    },
+    {
+      "type": "UILabel",
+      "id": 5,
+      "name": "DialogueText",
+      "x": 16.0,
+      "y": 16.0,
+      "width": 664.0,
+      "height": 74.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        244,
+        238,
+        222
+      ],
+      "text": "",
+      "font_size": 17,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "DialoguePanel",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": true
+    },
+    {
+      "type": "Part",
+      "id": 9,
+      "name": "Cutscene Director",
+      "x": 30.0,
+      "y": 30.0,
+      "width": 1.0,
+      "height": 1.0,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "rotation": 0.0,
+      "visible": false,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": false,
+      "script": "\ndef guide_line():\n    world.camera.follow_target = \"Guide\"\n    world.find(\"DialogueText\").text = \"The old bridge is still standing. We can reach the gate before nightfall.\"\n    world.find(\"DialoguePanel\").visible = True\n    world.find(\"Cutscene State\").text = \"BEAT 1  \u00b7  THE GUIDE SPEAKS\"\n\ndef hero_line():\n    world.camera.follow_target = \"Player\"\n    world.find(\"DialogueText\").text = \"Then let's move. The road behind us is no longer safe.\"\n    world.find(\"Cutscene State\").text = \"BEAT 2  \u00b7  THE CAMERA FOLLOWS THE HERO\"\n    tween(\"Guide\", \"x\", 505, 1.5, \"ease_inout\")\n    tween(\"Player\", \"x\", 625, 1.8, \"ease_inout\")\n\ndef gate_line():\n    world.camera.follow_target = \"Gate\"\n    world.find(\"DialogueText\").text = \"The gate opens. Press Space any time to skip the rest of this scene.\"\n    world.find(\"Cutscene State\").text = \"BEAT 3  \u00b7  THE NEXT SCENE IS READY\"\n    world.play_avatar_animation(\"Wave\", loop=False)\n    tween(\"Gate\", \"rotation\", -68, 1.2, \"ease_inout\")\n    tween(\"Gate Glow\", \"rotation\", -68, 1.2, \"ease_inout\")\n\ndef offer_route():\n    world.find(\"DialoguePanel\").visible = False\n    world.find(\"Cutscene State\").text = \"CHOOSE WHAT THE PARTY DOES NEXT\"\n    world.show_dialogue_choices(\n        \"The bridge is unstable, but the forest path is longer. Which route do you take?\",\n        [(\"bridge\", \"Cross the old bridge\"),\n         (\"forest\", \"Take the forest path\")])\n\ndef on_dialogue_choice(button_name):\n    choice = world.get_dialogue_choice(button_name)\n    world.hide_dialogue_choices()\n    world.stop_avatar_animation()\n    world.loading_bg = (13, 20, 35)\n    if choice == \"bridge\":\n        world.loading_text = \"Crossing the old bridge...\"\n        world.load_scene(\"Cutscene Arrival\", loading_time=2.4,\n                         data={\"chapter\": 2,\n                               \"message\": \"You chose the bridge. The party reached the far side.\"})\n    elif choice == \"forest\":\n        world.loading_text = \"Following the forest path...\"\n        world.load_scene(\"Cutscene Forest\", loading_time=2.4,\n                         data={\"chapter\": 2,\n                               \"message\": \"You chose the forest. The party found a quiet trail.\"})\n\ndef on_start():\n    global timeline\n    world.input_locked = True\n    world.set_letterbox(True, 0.12)\n    timeline = CutsceneTimeline()\n    timeline.at(0.0, guide_line)\n    timeline.at(2.8, hero_line)\n    timeline.at(5.5, gate_line)\n    timeline.at(7.8, offer_route)\n    timeline.start()\n\ndef on_update(dt):\n    timeline.update(dt)\n\ndef on_keydown(key):\n    if key == \"space\" and timeline.is_playing:\n        timeline.skip()\n",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    }
+  ],
+  "world_scripts": [],
+  "behaviors": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 0,
+  "gravity_x": 0.0,
+  "use_player_avatar": true,
+  "avatar_animations": [
+    {
+      "name": "Idle",
+      "duration": 1.0,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0.0,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": 0,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 1.0,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": 0,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Walk",
+      "duration": 0.6,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0.0,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": -24,
+            "right_arm": 24,
+            "left_leg": 24,
+            "right_leg": -24
+          }
+        },
+        {
+          "time": 0.3,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": 0,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.6,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 24,
+            "right_arm": -24,
+            "left_leg": -24,
+            "right_leg": 24
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wave",
+      "duration": 0.9,
+      "loop": false,
+      "keyframes": [
+        {
+          "time": 0.0,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": 0,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.15,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": -75,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.32,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": -25,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.49,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": -75,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.66,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": -25,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        },
+        {
+          "time": 0.9,
+          "pose": {
+            "head": 0,
+            "torso": 0,
+            "left_arm": 0,
+            "right_arm": 0,
+            "left_leg": 0,
+            "right_leg": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 59,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Sprite",
+      "id": 60,
+      "name": "Sprite1",
+      "x": -100.0,
+      "y": 600.0,
+      "width": 1169.9426917198052,
+      "height": 46.40429519004692,
+      "color": [
+        230,
+        100,
+        60
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "image_path": "assets/Gemini_Generated_Image_nrk8w4nrk8w4nrk8.jpg",
+      "animator": {
+        "clips": {},
+        "current_clip": null,
+        "flip_h": false,
+        "flip_v": false
+      },
+      "flip_h": false,
+      "flip_v": false
+    },
+    {
+      "type": "Part",
+      "id": 61,
+      "name": "platform",
+      "x": 440.0,
+      "y": 578.6067415730337,
+      "width": 166.83146067415726,
+      "height": 51.39325842696633,
+      "color": [
+        10,
+        255,
+        0
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": -1,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [
+        {
+          "comp_type": "Tag",
+          "name": "Tag",
+          "enabled": true,
+          "tag": "platform",
+          "tag2": "",
+          "tag3": ""
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "Part",
+      "id": 62,
+      "name": "player",
+      "x": 483.5662940450078,
+      "y": 464.9979879275654,
+      "width": 77.46388704151127,
+      "height": 106.14084507042253,
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": true,
+      "collidable": true,
+      "script": "def on_collision_stay(object, side):\n    if side == 'bottom':\n        prop('platform', object.name , 'str')",
+      "props": {},
+      "components": [
+        {
+          "comp_type": "Tag",
+          "name": "Tag",
+          "enabled": true,
+          "tag": "player",
+          "tag2": "",
+          "tag3": ""
+        }
+      ],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    },
+    {
+      "type": "UILabel",
+      "id": 14,
+      "name": "description",
+      "x": 3.42957937377588,
+      "y": 7.905436413547676,
+      "width": 1017.4466800804829,
+      "height": 111.98591549295774,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "...",
+      "font_size": 20,
+      "font_name": "assets/fonts/BonaciRegular-V4vll.ttf",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "center",
+      "wrap": false
+    },
+    {
+      "type": "UIInput",
+      "id": 15,
+      "name": "answer",
+      "x": 286.92979127134726,
+      "y": 289.3130929791272,
+      "width": 484.3965844402277,
+      "height": 84.11954459203037,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        30,
+        30,
+        40
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "",
+      "font_size": 14,
+      "font_name": "assets/fonts/MatchaBoom-q21Zx.otf",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "input_type": "text",
+      "value": "",
+      "placeholder": "Enter text...",
+      "max_length": 64,
+      "min_value": 0.0,
+      "max_value": 100.0,
+      "focus_color": [
+        0,
+        120,
+        212
+      ],
+      "on_change_fn": "on_input_change",
+      "on_submit_fn": "on_input_submit"
+    }
+  ],
+  "world_scripts": [
+    {
+      "name": "WorldScript1",
+      "script": "easyw = []\nmediumw = []\nhardw = []\n\n\neasy_words = {\n    \"cat\": \"A small domesticated carnivorous mammal with soft fur.\",\n    \"dog\": \"A domesticated carnivorous mammal that typically has a long snout and acute sense of smell.\",\n    \"sun\": \"The star around which the earth orbits.\",\n    \"tree\": \"A woody perennial plant typically having a single stem or trunk.\",\n    \"book\": \"A written or printed work consisting of pages glued together.\",\n    \"frog\": \"A tailless amphibian with a short squab body, moist skin, and long hind legs for leaping.\",\n    \"milk\": \"An opaque white fluid rich in fat and protein, secreted by female mammals.\",\n    \"star\": \"A fixed luminous point in the night sky that is a large, remote incandescent body.\",\n    \"fish\": \"A limbless cold-blooded vertebrate animal with gills and fins living wholly in water.\",\n    \"jump\": \"Push oneself off a surface and into the air by using the muscles in one's legs.\"\n}\n\nmedium_words = {\n    \"planet\": \"A celestial body moving in an elliptical orbit round a star.\",\n    \"dragon\": \"A mythical monster resembling a giant reptile, often depicted as breathing fire.\",\n    \"guitar\": \"A stringed musical instrument with a fretted fingerboard.\",\n    \"puzzle\": \"A game, toy, or problem designed to test ingenuity or knowledge.\",\n    \"whisper\": \"Speak very softly using one's breath rather than one's vocal cords.\",\n    \"blanket\": \"A large piece of warm fabric used for sleeping under.\",\n    \"castle\": \"A large building or group of buildings fortified against attack with thick walls.\",\n    \"winter\": \"The coldest season of the year, occurring between autumn and spring.\",\n    \"magnet\": \"A material or object that produces a magnetic field.\",\n    \"travel\": \"Make a journey, typically of some length or abroad.\"\n}\n\nhard_words = {\n    \"rhythm\": \"A strong, regular, repeated pattern of movement or sound.\",\n    \"bureau\": \"An office or department for transacting business.\",\n    \"dilemma\": \"A situation in which a difficult choice has to be made between alternatives.\",\n    \"handkerchief\": \"A small square of fabric used for wiping the nose or face.\",\n    \"phenomenon\": \"A fact or situation that is observed to exist or happen.\",\n    \"mischievous\": \"Causing or showing a desire to cause trouble in a playful way.\",\n    \"quarantine\": \"A state, period, or place of isolation for people or animals that may have been infected.\",\n    \"archaeology\": \"The study of human history and prehistory through the excavation of sites.\",\n    \"silhouette\": \"The dark shape and outline of someone or something visible against a lighter background.\",\n    \"maintenance\": \"The process of preserving something in good condition.\"\n}\n\nfor words in easy_words:\n    easyw.append(words)\nfor words in hard_words:\n    hardw.append(words)\nfor words in medium_words:\n    mediumw.append(words)\n    \nprint(hardw)\nprint(mediumw)\nprint(hardw)",
+      "enabled": true
+    }
+  ],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0,
+  "use_player_avatar": true
+}

@@ -1,0 +1,130 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 8776,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "Bob",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "UIButton",
+      "id": 771,
+      "name": "Button1",
+      "x": 179.1677503250975,
+      "y": 322.4187256176853,
+      "width": 120.0,
+      "height": 36.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        50,
+        120,
+        220
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "Button",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        70,
+        150,
+        255
+      ],
+      "press_color": [
+        30,
+        90,
+        170
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center"
+    }
+  ],
+  "world_scripts": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0,
+  "use_player_avatar": null,
+  "avatar_animations": []
+}

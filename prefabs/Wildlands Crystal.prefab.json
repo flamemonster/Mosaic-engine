@@ -1,0 +1,73 @@
+{
+  "name": "Wildlands Crystal",
+  "root": {
+    "type": "Sprite",
+    "id": 12,
+    "name": "CrystalTpl",
+    "x": 0.0,
+    "y": 0.0,
+    "width": 16.0,
+    "height": 18.0,
+    "color": [
+      240,
+      240,
+      240
+    ],
+    "rotation": 0.0,
+    "visible": true,
+    "z_index": 12,
+    "y_sorted": true,
+    "locked": false,
+    "physics_enabled": false,
+    "collidable": false,
+    "script": "",
+    "props": {},
+    "components": [],
+    "prefab_name": null,
+    "prefab_overrides": {},
+    "prefab_member_key": null,
+    "prefab_member_map": {},
+    "children": [],
+    "child_local": {},
+    "image_path": "assets\\sprites\\wildlands\\crystal.png",
+    "animator": {
+      "clips": {
+        "shimmer": {
+          "name": "shimmer",
+          "source": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\crystal.png",
+            "frame_w": 16,
+            "frame_h": 18,
+            "cols": 4,
+            "rows": 1
+          },
+          "sheet": {
+            "type": "sheet",
+            "path": "assets\\sprites\\wildlands\\crystal.png",
+            "frame_w": 16,
+            "frame_h": 18,
+            "cols": 4,
+            "rows": 1
+          },
+          "frame_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6.0,
+          "loop": true
+        }
+      },
+      "current_clip": "shimmer",
+      "flip_h": false,
+      "flip_v": false
+    },
+    "flip_h": false,
+    "flip_v": false,
+    "offset_x": 0.0,
+    "offset_y": 0.0
+  },
+  "members": {}
+}

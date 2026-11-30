@@ -1,0 +1,492 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 4,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "UILabel",
+      "id": 1,
+      "name": "Title",
+      "x": 100.0,
+      "y": 80.0,
+      "width": 820.0,
+      "height": 62.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        233,
+        208,
+        150
+      ],
+      "text": "Localization Demo",
+      "font_size": 34,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false,
+      "text_key": "",
+      "default_text": "Label"
+    },
+    {
+      "type": "UILabel",
+      "id": 2,
+      "name": "Message",
+      "x": 100.0,
+      "y": 155.0,
+      "width": 820.0,
+      "height": 44.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        195,
+        210,
+        231
+      ],
+      "text": "Switch languages while the game is running.",
+      "font_size": 19,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false,
+      "text_key": "",
+      "default_text": "Label"
+    },
+    {
+      "type": "UILabel",
+      "id": 3,
+      "name": "Status",
+      "x": 100.0,
+      "y": 390.0,
+      "width": 820.0,
+      "height": 44.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "bg_color": [
+        0,
+        0,
+        0
+      ],
+      "text_color": [
+        159,
+        214,
+        176
+      ],
+      "text": "Current language: en",
+      "font_size": 20,
+      "font_name": "Segoe UI",
+      "bold": true,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 0,
+      "alpha": 0,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "align": "left",
+      "wrap": false,
+      "text_key": "",
+      "default_text": "Label"
+    },
+    {
+      "type": "UIButton",
+      "id": 4,
+      "name": "English",
+      "x": 100.0,
+      "y": 250.0,
+      "width": 230.0,
+      "height": 62.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        67,
+        102,
+        142
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "English",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        89,
+        124,
+        164
+      ],
+      "press_color": [
+        49,
+        84,
+        124
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center",
+      "text_key": "",
+      "default_text": "Button"
+    },
+    {
+      "type": "UIButton",
+      "id": 5,
+      "name": "Spanish",
+      "x": 370.0,
+      "y": 250.0,
+      "width": 230.0,
+      "height": 62.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        126,
+        82,
+        69
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "Spanish",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        148,
+        104,
+        91
+      ],
+      "press_color": [
+        108,
+        64,
+        51
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center",
+      "text_key": "",
+      "default_text": "Button"
+    },
+    {
+      "type": "UIButton",
+      "id": 6,
+      "name": "French",
+      "x": 640.0,
+      "y": 250.0,
+      "width": 230.0,
+      "height": 62.0,
+      "visible": true,
+      "z_index": 100,
+      "locked": false,
+      "script": "",
+      "color": [
+        91,
+        86,
+        145
+      ],
+      "bg_color": [
+        40,
+        40,
+        50
+      ],
+      "text_color": [
+        255,
+        255,
+        255
+      ],
+      "text": "French",
+      "font_size": 14,
+      "font_name": "Segoe UI",
+      "bold": false,
+      "text_shadow": false,
+      "shadow_color": [
+        0,
+        0,
+        0
+      ],
+      "border_radius": 4,
+      "border_color": [
+        80,
+        80,
+        100
+      ],
+      "border_width": 1,
+      "alpha": 255,
+      "parent_panel": "",
+      "anchor_x": "left",
+      "anchor_y": "top",
+      "props": {},
+      "follow_target": "",
+      "follow_anchor": "above",
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "hide_when_target_hidden": true,
+      "bg_image_path": "",
+      "bg_image_slice": 0,
+      "hover_color": [
+        113,
+        108,
+        167
+      ],
+      "press_color": [
+        73,
+        68,
+        127
+      ],
+      "on_click_fn": "on_button_click",
+      "align": "center",
+      "text_key": "",
+      "default_text": "Button"
+    }
+  ],
+  "world_scripts": [
+    {
+      "name": "Localization Demo",
+      "script": "\ndef on_start():\n    world.localize_ui(\"Title\", \"title\")\n    world.localize_ui(\"Message\", \"message\")\n    world.localize_ui(\"English\", \"english\")\n    world.localize_ui(\"Spanish\", \"spanish\")\n    world.localize_ui(\"French\", \"french\")\n    world.language = \"en\"\n    update_status()\n\ndef update_status():\n    world.find(\"Status\").text = world.translate(\"status\", language=world.language)\n\ndef on_button_click(name):\n    languages = {\"English\": \"en\", \"Spanish\": \"es\", \"French\": \"fr\"}\n    if name in languages:\n        world.set_language(languages[name])\n        update_status()\n",
+      "enabled": true
+    }
+  ],
+  "behaviors": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 0.0,
+  "gravity_x": 0.0,
+  "use_player_avatar": null,
+  "avatar_animations": [],
+  "language": "en",
+  "translations": {
+    "en": {
+      "title": "Localization Demo",
+      "message": "Switch languages while the game is running.",
+      "english": "English",
+      "spanish": "Spanish",
+      "french": "French",
+      "status": "Current language: {language}"
+    },
+    "es": {
+      "title": "Demostraci\u00f3n de idiomas",
+      "message": "Cambia el idioma mientras el juego est\u00e1 abierto.",
+      "english": "Ingl\u00e9s",
+      "spanish": "Espa\u00f1ol",
+      "french": "Franc\u00e9s",
+      "status": "Idioma actual: {language}"
+    },
+    "fr": {
+      "title": "D\u00e9mo de traduction",
+      "message": "Changez de langue pendant le jeu.",
+      "english": "Anglais",
+      "spanish": "Espagnol",
+      "french": "Fran\u00e7ais",
+      "status": "Langue actuelle : {language}"
+    }
+  }
+}

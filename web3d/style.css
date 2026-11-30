@@ -1,0 +1,158 @@
+:root {
+  --hud-fg: #eef6ff;
+  --panel: rgba(12, 18, 28, 0.82);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1017; }
+
+#gl { display: block; width: 100vw; height: 100vh; }
+
+#hud {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  font: 15px/1.35 "Segoe UI", system-ui, sans-serif;
+  color: var(--hud-fg);
+}
+
+#hud-inner {
+  position: absolute; top: 14px; left: 16px; right: 16px;
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+
+.hud-item {
+  background: var(--panel);
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  border-radius: 10px;
+  padding: 6px 12px;
+  backdrop-filter: blur(4px);
+}
+
+.hud-label {
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #8fd0ff;
+}
+
+.hud-text { font-weight: 600; font-size: 18px; }
+
+#banner {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, #18273b, #070b11 75%);
+  transition: opacity 0.6s ease;
+  z-index: 10;
+}
+
+#banner.gone { opacity: 0; pointer-events: none; }
+
+.banner-box {
+  text-align: center; color: #d9e7ff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  padding: 32px 48px;
+  background: rgba(8, 13, 22, 0.7);
+  border: 1px solid rgba(120, 170, 255, 0.2);
+  border-radius: 18px;
+  min-width: 360px;
+}
+
+.banner-box h1 {
+  font-size: 42px; letter-spacing: 2px;
+  background: linear-gradient(90deg, #7fd0ff, #b98bff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.banner-box .sub { color: #9fb2cc; margin-bottom: 18px; }
+
+#boot-status { color: #6cf; font-size: 14px; }
+
+#boot-status.error { color: #ff7a7a; }
+
+#errlog {
+  margin-top: 14px;
+  max-height: 220px; overflow: auto;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 120, 120, 0.35);
+  font: 11px/1.5 Consolas, "Courier New", monospace;
+  color: #ffb3b3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ═══ in-browser authoring panel ═══ */
+
+#ed-floating {
+  position: fixed; right: 14px; top: 14px; z-index: 30;
+  font: 600 13px "Segoe UI", system-ui, sans-serif;
+  color: #dcebff;
+  background: var(--panel);
+  border: 1px solid rgba(120, 170, 255, 0.4);
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+#ed-floating:hover { background: #1d2c46; }
+
+#editor {
+  position: fixed; right: 14px; bottom: 14px; z-index: 40;
+  width: min(600px, 94vw);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid rgba(120, 170, 255, 0.35);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+#editor.open { display: flex; }
+
+.ed-row { display: flex; gap: 8px; align-items: center; }
+.ed-row2 { justify-content: space-between; flex-wrap: wrap; }
+
+#editor select, #editor button {
+  font: 600 12px "Segoe UI", system-ui, sans-serif;
+  color: #dcebff;
+  background: #1c2940;
+  border: 1px solid #3a5377;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+#editor button:hover { background: #263a5e; }
+#editor button#ed-apply { background: #1f6f46; border-color: #2f9a62; }
+#editor #ed-apply:hover { background: #268a58; }
+
+#editor textarea {
+  width: 100%;
+  height: 320px;
+  resize: vertical;
+  background: #0d1522;
+  color: #dcebff;
+  border: 1px solid #33486a;
+  border-radius: 8px;
+  padding: 10px;
+  font: 12px/1.55 Consolas, "Courier New", monospace;
+  tab-size: 4;
+}
+#editor textarea:focus { outline: none; border-color: #6f9fe0; }
+
+.ed-hint { font: 11px/1.4 "Segoe UI", system-ui, sans-serif; color: #7f93ae; }
+
+.kbd {
+  display: inline-block; min-width: 1.1em; text-align: center;
+  padding: 1px 7px; margin: 0 2px;
+  border: 1px solid #50688a; border-bottom-width: 3px; border-radius: 6px;
+  background: #1c2940; color: #dcebff; font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #banner { display: none; }
+}

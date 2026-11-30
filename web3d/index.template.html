@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web3d — Python 3D engine</title>
+<meta name="web3d-build" content="__BUILD__">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud"><div id="hud-inner"></div></div>
+
+<div id="banner">
+  <div class="banner-box">
+    <h1>web3d</h1>
+    <p class="sub">Python game engine running in your browser (Pyodide + three.js)</p>
+    <p id="boot-status">Loading Python runtime…</p>
+  </div>
+</div>
+
+<!-- PY-BLOCKS -->
+
+<script src="engine.js" defer></script>
+</body>
+</html>

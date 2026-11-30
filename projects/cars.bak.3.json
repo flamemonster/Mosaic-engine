@@ -1,0 +1,185 @@
+{
+  "objects": [
+    {
+      "type": "Camera",
+      "id": 10,
+      "name": "Camera",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 32.0,
+      "height": 32.0,
+      "color": [
+        255,
+        220,
+        50
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "",
+      "props": {},
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "follow_target": "",
+      "follow_speed": 5.0,
+      "follow_offset_x": 0.0,
+      "follow_offset_y": 0.0,
+      "deadzone_w": 0.0,
+      "deadzone_h": 0.0,
+      "zoom": 1.0,
+      "zoom_speed": 3.0,
+      "bounds_enabled": false,
+      "bounds_x": 0.0,
+      "bounds_y": 0.0,
+      "bounds_w": 2000.0,
+      "bounds_h": 2000.0,
+      "shake_decay": 8.0
+    },
+    {
+      "type": "Part",
+      "id": 11,
+      "name": "car",
+      "x": 460.0,
+      "y": 315.8953722334004,
+      "width": 126.3018108651911,
+      "height": 60.6519114688129,
+      "color": [
+        66,
+        135,
+        245
+      ],
+      "rotation": 0.0,
+      "visible": true,
+      "z_index": 0,
+      "y_sorted": false,
+      "locked": false,
+      "physics_enabled": false,
+      "collidable": true,
+      "script": "# ============================================================\n#  CAR SYSTEM  -  top-down arcade car controller\n#  Attach to the car object (a Part or Sprite) as an object script.\n#\n#  Controls\n#    W / Up        accelerate        S / Down   brake / reverse\n#    A,D / Left,Right  steer         Space      handbrake (drift)\n#    Left Shift    nitro             R          reset to start\n#  Gamepad: left stick steers, A = gas, X = brake, B = handbrake, Y = nitro\n#\n#  Optional objects (the script works without them):\n#    \"SpeedText\"  (UILabel)  -> shows speed and gear\n#    \"NitroBar\"   (UIBar)    -> shows nitro charge\n#  Optional components on the car:\n#    Particles   -> used as exhaust / nitro flame\n#    AudioSource -> used as engine sound (volume follows RPM)\n#  Rotation 0 = car faces RIGHT, so draw/orient your sprite that way.\n# ============================================================\n\n# ---------- Editable properties (Properties panel) ----------\nmax_speed    = prop(\"max_speed\", 620.0, \"float\", \"Top Speed (px/s)\")\naccel        = prop(\"accel\", 420.0, \"float\", \"Acceleration\")\nbrake_power  = prop(\"brake_power\", 700.0, \"float\", \"Brake Strength\")\nreverse_max  = prop(\"reverse_max\", 220.0, \"float\", \"Max Reverse Speed\")\nturn_rate    = prop(\"turn_rate\", 170.0, \"float\", \"Turn Rate (deg/s)\")\ngrip         = prop(\"grip\", 9.0, \"float\", \"Tyre Grip\")\ndrift_grip   = prop(\"drift_grip\", 1.8, \"float\", \"Grip While Handbraking\")\ndrag         = prop(\"drag\", 0.35, \"float\", \"Air Drag\")\nroll_friction = prop(\"roll_friction\", 1.2, \"float\", \"Coast Friction\")\nwall_bounce  = prop(\"wall_bounce\", 0.35, \"float\", \"Wall Bounce\")\nnitro_mult   = prop(\"nitro_mult\", 1.7, \"float\", \"Nitro Power\")\nnitro_use    = prop(\"nitro_use\", 0.35, \"float\", \"Nitro Use/sec (0-1)\")\nnitro_regen  = prop(\"nitro_regen\", 0.12, \"float\", \"Nitro Regen/sec (0-1)\")\nskid_marks   = prop(\"skid_marks\", True, \"bool\", \"Skid Marks\")\ngears        = prop(\"gears\", 5, \"int\", \"Gear Count\")\n\n# ---------- State ----------\nS = {\n    \"vx\": 0.0, \"vy\": 0.0,\n    \"nitro\": 1.0,\n    \"nitro_locked\": False,   # must refill a bit after running dry\n    \"start\": (0.0, 0.0, 0.0),\n    \"shake_cd\": 0.0,\n    \"skid_cd\": 0.0,\n    \"marks\": [],\n    \"gear\": 1,\n    \"rpm\": 0.0,\n}\n\n\ndef clamp(v, lo, hi):\n    return lo if v < lo else hi if v > hi else v\n\n\ndef on_start():\n    S[\"start\"] = (self.x, self.y, self.rotation)\n    S[\"vx\"] = S[\"vy\"] = 0.0\n    self.physics_enabled = False      # we move the car ourselves\n    world.camera.follow_target = self.name\n    world.camera.follow_speed = 6.0\n    ps = self.get_component(\"Particles\")\n    if ps:\n        ps.stop()\n    snd = self.get_component(\"AudioSource\")\n    if snd:\n        snd.play()\n\n\ndef read_input():\n    \"\"\"Return throttle, brake, steer (-1..1), handbrake, nitro.\"\"\"\n    throttle = 1.0 if (input.key(\"w\") or input.key(\"up\")) else 0.0\n    brake = 1.0 if (input.key(\"s\") or input.key(\"down\")) else 0.0\n    steer = 0.0\n    if input.key(\"a\") or input.key(\"left\"):\n        steer -= 1.0\n    if input.key(\"d\") or input.key(\"right\"):\n        steer += 1.0\n    handbrake = input.key(\"space\")\n    nitro = input.key(\"lshift\") or input.key(\"shift\")\n\n    if input.gamepad_connected:\n        sx, _ = input.gamepad_stick()\n        if abs(sx) > abs(steer):\n            steer = sx\n        if input.gamepad_button(0):\n            throttle = 1.0\n        if input.gamepad_button(2):\n            brake = 1.0\n        if input.gamepad_button(1):\n            handbrake = True\n        if input.gamepad_button(3):\n            nitro = True\n    return throttle, brake, steer, handbrake, nitro\n\n\ndef drop_skid_mark(dt):\n    S[\"skid_cd\"] -= dt\n    if S[\"skid_cd\"] > 0:\n        return\n    S[\"skid_cd\"] = 0.05\n    m = world.create_part(self.center_x - 6, self.center_y - 3, 12, 6,\n                          \"SkidMark\", color=(25, 25, 25))\n    m.collidable = False\n    m.physics_enabled = False\n    m.rotation = self.rotation\n    m.z_index = self.z_index - 1\n    S[\"marks\"].append(m)\n    if len(S[\"marks\"]) > 120:          # cap so we never flood the scene\n        old = S[\"marks\"].pop(0)\n        destroy(old)\n\n\ndef on_update(dt):\n    dt = min(dt, 0.05)                 # avoid huge steps after a lag spike\n\n    if world.input_locked:\n        throttle, brake, steer, handbrake, nitro = 0.0, 1.0, 0.0, False, False\n    else:\n        throttle, brake, steer, handbrake, nitro = read_input()\n\n    if input.pressed(\"r\"):\n        reset_car()\n        return\n\n    # --- heading basis vectors ---\n    rad = math.radians(self.rotation)\n    c, s = math.cos(rad), math.sin(rad)\n    vx, vy = S[\"vx\"], S[\"vy\"]\n    fwd = vx * c + vy * s              # speed along the car's nose\n    lat = -vx * s + vy * c             # sideways slide\n\n    # --- nitro ---\n    boosting = False\n    if nitro and throttle > 0 and S[\"nitro\"] > 0 and not S[\"nitro_locked\"]:\n        boosting = True\n        S[\"nitro\"] = max(0.0, S[\"nitro\"] - nitro_use * dt)\n        if S[\"nitro\"] <= 0:\n            S[\"nitro_locked\"] = True\n    else:\n        S[\"nitro\"] = min(1.0, S[\"nitro\"] + nitro_regen * dt)\n        if S[\"nitro_locked\"] and S[\"nitro\"] > 0.25:\n            S[\"nitro_locked\"] = False\n\n    power = accel * (nitro_mult if boosting else 1.0)\n    top = max_speed * (1.25 if boosting else 1.0)\n\n    # --- engine / brakes / reverse ---\n    if throttle > 0:\n        # power fades as we approach top speed -> natural feeling curve\n        fwd += power * throttle * (1.0 - clamp(fwd / top, 0.0, 1.0) ** 2) * dt\n    if brake > 0:\n        if fwd > 5:\n            fwd = max(0.0, fwd - brake_power * dt)\n        else:\n            fwd = max(-reverse_max, fwd - accel * 0.6 * dt)\n    if throttle == 0 and brake == 0:\n        # coast to a stop\n        step = roll_friction * 100 * dt\n        fwd = 0.0 if abs(fwd) < step else fwd - step * (1 if fwd > 0 else -1)\n    if fwd > top:                      # bleed off excess after nitro ends\n        fwd -= (fwd - top) * 2.0 * dt\n    fwd -= fwd * drag * dt             # air drag\n\n    # --- tyre grip: kills sideways velocity (less when handbraking) ---\n    g = drift_grip if handbrake else grip\n    if handbrake and abs(fwd) > 30:\n        fwd -= fwd * 0.6 * dt          # handbrake also scrubs speed\n    lat *= max(0.0, 1.0 - g * dt)\n\n    # --- steering (needs speed, softer when fast, inverted in reverse) ---\n    speed = math.hypot(fwd, lat)\n    steer_authority = clamp(speed / 80.0, 0.0, 1.0)\n    steer_authority *= 1.0 - 0.35 * clamp(speed / max_speed, 0.0, 1.0)\n    direction = 1.0 if fwd >= -5 else -1.0\n    turn = steer * turn_rate * steer_authority * direction\n    if handbrake:\n        turn *= 1.35                   # easier to swing the tail out\n    self.rotation = (self.rotation + turn * dt) % 360\n\n    # --- rebuild velocity with the NEW heading (this is what makes drifts) ---\n    rad = math.radians(self.rotation)\n    c, s = math.cos(rad), math.sin(rad)\n    vx = fwd * c - lat * s\n    vy = fwd * s + lat * c\n\n    # --- move, stopping at solids; bounce off whatever blocked us ---\n    dx, dy = vx * dt, vy * dt\n    bx, by = self.x, self.y\n    self.move_actor(dx, dy)\n    mx, my = self.x - bx, self.y - by\n    hit = False\n    if abs(dx) > 0.01 and abs(mx) < abs(dx) * 0.5:\n        vx = -vx * wall_bounce\n        hit = True\n    if abs(dy) > 0.01 and abs(my) < abs(dy) * 0.5:\n        vy = -vy * wall_bounce\n        hit = True\n    impact = speed\n    if hit:\n        vx *= 0.8\n        vy *= 0.8\n        if impact > 140 and S[\"shake_cd\"] <= 0:\n            world.camera.shake(intensity=clamp(impact / 60.0, 3, 14), duration=0.3)\n            S[\"shake_cd\"] = 0.3\n            emit(\"car_crash\", impact)\n    S[\"shake_cd\"] -= dt\n    S[\"vx\"], S[\"vy\"] = vx, vy\n\n    # --- gearbox + rpm (cosmetic, drives HUD & engine sound) ---\n    n = max(1, gears)\n    band = max_speed / n\n    spd = abs(fwd)\n    S[\"gear\"] = 0 if (fwd < -5) else int(clamp(spd // band + 1, 1, n))\n    in_band = (spd % band) / band if S[\"gear\"] else spd / reverse_max\n    S[\"rpm\"] = clamp(0.25 + 0.75 * in_band + (0.1 if throttle > 0 else 0), 0.0, 1.0)\n\n    # --- effects ---\n    drifting = abs(lat) > 90 and speed > 120\n    if skid_marks and (drifting or (handbrake and speed > 150)):\n        drop_skid_mark(dt)\n\n    ps = self.get_component(\"Particles\")\n    if ps:\n        if boosting or drifting:\n            ps.enabled = True\n            ps.emit_rate = 70 if boosting else 30\n            ps.direction_deg = (self.rotation + 180) % 360\n            ps.play()\n        else:\n            ps.stop()\n\n    snd = self.get_component(\"AudioSource\")\n    if snd:\n        snd.volume = 0.25 + 0.55 * S[\"rpm\"]\n\n    # --- camera: zoom out as you speed up ---\n    target_zoom = 1.15 - 0.35 * clamp(speed / (max_speed * 1.25), 0.0, 1.0)\n    world.camera.zoom += (target_zoom - world.camera.zoom) * min(1.0, 3.0 * dt)\n\n    # --- share state with the rest of the game ---\n    game.set(\"car_speed\", speed)\n    game.set(\"car_gear\", S[\"gear\"])\n    game.set(\"car_nitro\", S[\"nitro\"])\n    update_hud(speed)\n\n\ndef update_hud(speed):\n    label = world.find(\"SpeedText\")\n    if label:\n        kmh = int(speed * 0.18)        # px/s -> pretend km/h\n        gear = \"R\" if S[\"gear\"] == 0 else str(S[\"gear\"])\n        label.text = f\"{kmh} km/h   G{gear}\" if gear != \"R\" else f\"{kmh} km/h   R\"\n    bar = world.find(\"NitroBar\")\n    if bar:\n        bar.value = S[\"nitro\"] * bar.max_value\n        bar.color = (255, 120, 40) if S[\"nitro_locked\"] else (60, 180, 255)\n\n\ndef reset_car():\n    x, y, r = S[\"start\"]\n    self.set_position(x, y)\n    self.rotation = r\n    S[\"vx\"] = S[\"vy\"] = 0.0\n    S[\"nitro\"] = 1.0\n    S[\"nitro_locked\"] = False\n    world.camera.shake(intensity=2, duration=0.1)",
+      "props": {
+        "max_speed": {
+          "value": 620.0,
+          "type": "float",
+          "label": "Top Speed (px/s)",
+          "default": 620.0
+        },
+        "accel": {
+          "value": 420.0,
+          "type": "float",
+          "label": "Acceleration",
+          "default": 420.0
+        },
+        "brake_power": {
+          "value": 700.0,
+          "type": "float",
+          "label": "Brake Strength",
+          "default": 700.0
+        },
+        "reverse_max": {
+          "value": 220.0,
+          "type": "float",
+          "label": "Max Reverse Speed",
+          "default": 220.0
+        },
+        "turn_rate": {
+          "value": 170.0,
+          "type": "float",
+          "label": "Turn Rate (deg/s)",
+          "default": 170.0
+        },
+        "grip": {
+          "value": 9.0,
+          "type": "float",
+          "label": "Tyre Grip",
+          "default": 9.0
+        },
+        "drift_grip": {
+          "value": 1.8,
+          "type": "float",
+          "label": "Grip While Handbraking",
+          "default": 1.8
+        },
+        "drag": {
+          "value": 0.35,
+          "type": "float",
+          "label": "Air Drag",
+          "default": 0.35
+        },
+        "roll_friction": {
+          "value": 1.2,
+          "type": "float",
+          "label": "Coast Friction",
+          "default": 1.2
+        },
+        "wall_bounce": {
+          "value": 0.35,
+          "type": "float",
+          "label": "Wall Bounce",
+          "default": 0.35
+        },
+        "nitro_mult": {
+          "value": 1.7,
+          "type": "float",
+          "label": "Nitro Power",
+          "default": 1.7
+        },
+        "nitro_use": {
+          "value": 0.35,
+          "type": "float",
+          "label": "Nitro Use/sec (0-1)",
+          "default": 0.35
+        },
+        "nitro_regen": {
+          "value": 0.12,
+          "type": "float",
+          "label": "Nitro Regen/sec (0-1)",
+          "default": 0.12
+        },
+        "skid_marks": {
+          "value": true,
+          "type": "bool",
+          "label": "Skid Marks",
+          "default": true
+        },
+        "gears": {
+          "value": 5,
+          "type": "int",
+          "label": "Gear Count",
+          "default": 5
+        }
+      },
+      "components": [],
+      "prefab_name": null,
+      "prefab_overrides": {},
+      "prefab_member_key": null,
+      "prefab_member_map": {},
+      "children": [],
+      "child_local": {},
+      "shape": "rectangle"
+    }
+  ],
+  "world_scripts": [],
+  "behaviors": [],
+  "world_props": {},
+  "loading_screen_text": "Loading...",
+  "loading_screen_bg": [
+    12,
+    12,
+    18
+  ],
+  "letterbox_enabled": false,
+  "letterbox_ratio": 0.12,
+  "gravity": 800.0,
+  "gravity_x": 0.0,
+  "use_player_avatar": null,
+  "avatar_animations": []
+}
