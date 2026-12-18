@@ -15,8 +15,11 @@ THE PROBLEM THIS SOLVES:
 THE FIX:
   Both apps render the actual game (world + UI) into an offscreen
   surface of this FIXED size — GAME_WIDTH x GAME_HEIGHT — every frame.
-  That offscreen surface is then scaled (preserving aspect ratio, with
-  letterbox bars if needed) to fit whatever space is actually available
+  That offscreen surface is then smoothly scaled (preserving aspect ratio,
+  with letterbox bars if needed) to fit whatever space is actually available.
+  Smooth scaling reduces the harsh nearest-neighbour/pixelated appearance
+  when the fixed canvas is enlarged, although it cannot create detail that
+  was never rendered at the source resolution.
   — the Studio's panel-constrained viewport, or the Launcher's full
   window. Mouse coordinates get translated back through the same scale
   factor before any hit-testing happens.
@@ -33,3 +36,9 @@ These numbers match the Studio's default viewport size at the default
 
 GAME_WIDTH: int = 1020
 GAME_HEIGHT: int = 628
+
+# Supersampling factor for the game viewport. World coordinates and project
+# data remain at GAME_WIDTH x GAME_HEIGHT; only the render target is larger.
+# 2x gives noticeably cleaner text, curves, borders and sprites without the
+# memory/performance cost of a full 4x render.
+GAME_RENDER_SCALE: int = 2

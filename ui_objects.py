@@ -113,6 +113,19 @@ def _regular_face_for(font_path, family=None):
     return None
 
 
+# The game viewport can be rendered into a supersampled surface while the
+# editor chrome remains at native window resolution. Renderer temporarily
+# changes this value around in-game UI drawing so fonts match that surface.
+_UI_RENDER_SCALE = 1
+
+def set_ui_render_scale(scale):
+    global _UI_RENDER_SCALE
+    _UI_RENDER_SCALE = max(1, int(scale))
+
+def get_ui_render_scale():
+    """Return the active supersampling factor for UI drawing."""
+    return _UI_RENDER_SCALE
+
 def load_ui_font(font_name, size, bold=False):
     """Resolve a UI font by family name, without the thin-face surprise.
 
@@ -122,6 +135,7 @@ def load_ui_font(font_name, size, bold=False):
     "Segoe UI" and "Calibri" legible at 14-18px. Pass bold=True to ask for the
     bold face of the family.
     """
+    size = max(1, int(round(size * _UI_RENDER_SCALE)))
     if font_name and os.path.splitext(font_name)[1].lower() in (".ttf", ".otf", ".ttc"):
         return pygame.font.Font(font_name, size)
     if font_name and os.path.isfile(font_name):
@@ -360,7 +374,7 @@ class UIObject:
 
     def get_font(self, size=None):
         size = size or self.font_size
-        key = (self.font_name, size, self.bold)
+        key = (self.font_name, size, self.bold, _UI_RENDER_SCALE)
         if key not in self._font_cache:
             self._font_cache[key] = load_ui_font(self.font_name, size, self.bold)
         return self._font_cache[key]
@@ -579,11 +593,15 @@ class UIPanel(UIObject):
     def draw(self, surface, rect):
         """rect = absolute screen rect of the panel."""
         if not self.visible: return
+        scale = _UI_RENDER_SCALE
+        border_radius = int(round(self.border_radius * scale))
+        border_width = max(1, int(round(self.border_width * scale))) if self.border_width else 0
+        title_h = int(round(self.title_h * scale))
 
         # Shadow — rounded to match the panel, so a large border_radius
         # doesn't leave a square block peeking out behind the corners.
         if self.show_shadow:
-            sh = rect.move(4, 5)
+            sh = rect.move(4 * scale, 5 * scale)
             ss = pygame.Surface((max(1, sh.width), max(1, sh.height)),
                                 pygame.SRCALPHA)
             radius = self._shape_radius(ss.get_rect())
@@ -605,41 +623,46 @@ class UIPanel(UIObject):
                                  border_radius=self._shape_radius(ps.get_rect()))
                 surface.blit(ps, rect.topleft)
             else:
-                pygame.draw.rect(surface, self.bg_color, rect, border_radius=self.border_radius)
+                pygame.draw.rect(surface, self.bg_color, rect, border_radius=border_radius)
 
         # Title bar
         if self.title:
-            tkey = (self.font_name, self.font_size, self.bold)
+            tkey = (self.font_name, self.font_size, self.bold, _UI_RENDER_SCALE)
             if not self._title_font or getattr(self, "_title_font_key", None) != tkey:
                 self._title_font = load_ui_font(self.font_name, self.font_size,
                                                 self.bold)
                 self._title_font_key = tkey
-            tr = pygame.Rect(rect.x, rect.y, rect.width, self.title_h)
+            tr = pygame.Rect(rect.x, rect.y, rect.width, title_h)
             pygame.draw.rect(surface, self.title_color, tr,
-                             border_top_left_radius=self.border_radius,
-                             border_top_right_radius=self.border_radius)
+                             border_top_left_radius=border_radius,
+                             border_top_right_radius=border_radius)
             pygame.draw.line(surface, self.border_color,
-                             (rect.x, rect.y+self.title_h),
-                             (rect.right, rect.y+self.title_h))
+                             (rect.x, rect.y+title_h),
+                             (rect.right, rect.y+title_h))
             tl = self._title_font.render(str(self.title), True, self.text_color)
-            surface.blit(tl, (rect.x+8, tr.centery-tl.get_height()//2))
+            surface.blit(tl, (rect.x+8*scale, tr.centery-tl.get_height()//2))
             # Close button
             if self.closeable:
-                cr = pygame.Rect(rect.right-22, rect.y+4, 18, 18)
+                cr = pygame.Rect(rect.right-22*scale, rect.y+4*scale, 18*scale, 18*scale)
                 mx,my = pygame.mouse.get_pos()
                 cc = (180,60,60) if cr.collidepoint(mx,my) else (80,40,40)
-                pygame.draw.rect(surface, cc, cr, border_radius=3)
-                clf = pygame.font.SysFont("Segoe UI",10)
+                pygame.draw.rect(surface, cc, cr, border_radius=3*scale)
+                clf = pygame.font.SysFont("Segoe UI",10 * scale)
                 xl = clf.render("✕", True, (255,255,255))
                 surface.blit(xl,(cr.centerx-xl.get_width()//2, cr.centery-xl.get_height()//2))
-                self._close_btn = cr
+                # Input events are in logical canvas coordinates, not supersampled
+                # surface coordinates. Store the close hitbox in logical space.
+                self._close_btn = pygame.Rect(
+                    int(round(cr.x / scale)), int(round(cr.y / scale)),
+                    max(1, int(round(cr.width / scale))),
+                    max(1, int(round(cr.height / scale))))
             else:
                 self._close_btn = None
 
         # Border
-        if self.border_width > 0:
+        if border_width > 0:
             pygame.draw.rect(surface, self.border_color, rect,
-                             self.border_width, border_radius=self.border_radius)
+                             border_width, border_radius=border_radius)
 
     def handle_play_event(self, event, rect, script_runner):
         if not self.visible: return None
