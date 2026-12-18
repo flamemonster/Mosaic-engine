@@ -232,6 +232,33 @@ class Renderer:
                 ui_obj.update_follow(world, self, vp_rect)
 
         ui_objs = world.ui_objects_only()
+        # UI layout and hit-testing use the original logical canvas. The
+        # render surface is supersampled, so resolve UI rectangles in logical
+        # coordinates first, then scale the finished rectangles for drawing.
+        # This keeps visual button bounds aligned with the unscaled mouse hits.
+        from ui_objects import get_ui_render_scale
+        ui_scale = get_ui_render_scale()
+        logical_vp = pygame.Rect(
+            int(round(vp_rect.x / ui_scale)),
+            int(round(vp_rect.y / ui_scale)),
+            max(1, int(round(vp_rect.width / ui_scale))),
+            max(1, int(round(vp_rect.height / ui_scale))),
+        )
+
+        def _ui_draw_rect(rect, obj=None):
+            # Follow-target rectangles are already produced by the renderer's
+            # supersampled world transform; ordinary UI rectangles are logical.
+            if obj is not None and getattr(obj, "follow_target", "") \
+                    and getattr(obj, "_follow_rect", None) is not None:
+                return rect
+            return pygame.Rect(
+                int(round(rect.x * ui_scale)),
+                int(round(rect.y * ui_scale)),
+                max(1, int(round(rect.width * ui_scale))),
+                max(1, int(round(rect.height * ui_scale))),
+            )
+
+        ui_objs = world.ui_objects_only()
         panels  = [o for o in ui_objs if o.object_type == "UIPanel"]
         others  = [o for o in ui_objs if o.object_type != "UIPanel"]
 
@@ -247,18 +274,19 @@ class Renderer:
                 continue
 
             # Resolve panel absolute rect
-            panel_rect = panel.get_screen_rect(vp_rect)
-            panel.draw(surface, panel_rect)
+            panel_rect = panel.get_screen_rect(logical_vp)
+            panel_draw_rect = _ui_draw_rect(panel_rect, panel)
+            panel.draw(surface, panel_draw_rect)
 
             # Get layout rects for children
             child_objs = [ui_by_name[n] for n in panel.children
                           if n in ui_by_name]
             child_rects = panel.layout_children(child_objs, panel_rect)
 
-            # Clip children to inner area
+            # Clip children to the correspondingly scaled inner area.
             inner = panel.get_inner_rect(panel_rect)
             if panel.clip_children:
-                surface.set_clip(inner)
+                surface.set_clip(_ui_draw_rect(inner))
 
             for child in child_objs:
                 if not child.visible: continue
@@ -268,17 +296,18 @@ class Renderer:
                     crect = pygame.Rect(
                         inner.x + int(child.x), inner.y + int(child.y),
                         max(1,int(child.width)), max(1,int(child.height)))
-                child.draw(surface, crect)
+                child_draw_rect = _ui_draw_rect(crect, child)
+                child.draw(surface, child_draw_rect)
                 if child is selected:
-                    pygame.draw.rect(surface, (0,120,212), crect, 2,
+                    pygame.draw.rect(surface, (0,120,212), child_draw_rect, 2,
                                      border_radius=getattr(child,'border_radius',0))
 
             if panel.clip_children:
                 surface.set_clip(None)
 
             if panel is selected:
-                pygame.draw.rect(surface, (0,120,212), panel_rect, 2,
-                                 border_radius=getattr(panel,'border_radius',0))
+                pygame.draw.rect(surface, (0,120,212), panel_draw_rect, 2,
+                                 border_radius=int(getattr(panel,'border_radius',0) * ui_scale))
 
         # Draw orphan UI objects (not children of any panel)
         child_names = set()
@@ -289,11 +318,12 @@ class Renderer:
             if obj.name in child_names:
                 continue   # drawn inside panel above
             if not obj.visible: continue
-            obj_rect = obj.get_screen_rect(vp_rect)
-            obj.draw(surface, obj_rect)
+            obj_rect = obj.get_screen_rect(logical_vp)
+            obj_draw_rect = _ui_draw_rect(obj_rect, obj)
+            obj.draw(surface, obj_draw_rect)
             if obj is selected:
-                pygame.draw.rect(surface, (0,120,212), obj_rect, 2,
-                                 border_radius=getattr(obj,'border_radius',0))
+                pygame.draw.rect(surface, (0,120,212), obj_draw_rect, 2,
+                                 border_radius=int(getattr(obj,'border_radius',0) * ui_scale))
 
         # Open dropdown menus are popovers: redraw them above sibling rows
         # and other UI controls so following text/widgets cannot cover the
@@ -308,14 +338,14 @@ class Renderer:
             if panel is not None:
                 if not panel.visible:
                     continue
-                panel_rect = panel.get_screen_rect(vp_rect)
+                panel_rect = panel.get_screen_rect(logical_vp)
                 rects = panel.layout_children(
                     [ui_by_name[n] for n in panel.children if n in ui_by_name],
                     panel_rect)
-                obj_rect = rects.get(obj.name, obj.get_screen_rect(vp_rect))
+                obj_rect = rects.get(obj.name, obj.get_screen_rect(logical_vp))
             else:
-                obj_rect = obj.get_screen_rect(vp_rect)
-            obj.draw(surface, obj_rect)
+                obj_rect = obj.get_screen_rect(logical_vp)
+            obj.draw(surface, _ui_draw_rect(obj_rect, obj))
         surface.set_clip(old_clip)
 
     # ─── Player Avatar ────────────────────────────────────────────────────────
@@ -582,8 +612,11 @@ class Renderer:
     def _draw_script_badge(self, surface, sx, sy, sw, vp_rect):
         """Small scroll icon pinned to the top-right of a selected object
         that has any script (legacy F2 field or a Script component)."""
-        if not getattr(self, "_script_badge_font", None):
-            self._script_badge_font = pygame.font.SysFont("Segoe UI Emoji", 11)
+        render_scale = max(1, int(round(vp_rect.width / 1020)))
+        font_key = ("Segoe UI Emoji", 11 * render_scale)
+        if getattr(self, "_script_badge_font_key", None) != font_key:
+            self._script_badge_font = pygame.font.SysFont(font_key[0], font_key[1])
+            self._script_badge_font_key = font_key
         b = self._script_badge_font.render("📜", True, (205, 228, 255))
         bw, bh = b.get_width() + 6, b.get_height() + 2
         x = int(sx + sw - bw - 2)
@@ -663,6 +696,8 @@ class Renderer:
 
     def draw_play_overlay(self, surface, vp_rect):
         """Draw a subtle 'PLAYING' indicator in the viewport."""
-        font = pygame.font.SysFont("Arial", 12)
+        render_scale = max(1, int(round(vp_rect.width / 1020)))
+        font = pygame.font.SysFont("Arial", 12 * render_scale)
         label = font.render("▶  PLAY MODE", True, (80, 220, 80))
-        surface.blit(label, (vp_rect.left + 8, vp_rect.top + 6))
+        surface.blit(label, (vp_rect.left + 8 * render_scale,
+                             vp_rect.top + 6 * render_scale))

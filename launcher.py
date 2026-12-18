@@ -26,7 +26,7 @@ from tween import TweenManager
 from timers import TimerManager
 from save_data import SaveData
 from project_manager import ProjectManager
-from game_config import GAME_WIDTH, GAME_HEIGHT
+from game_config import GAME_WIDTH, GAME_HEIGHT, GAME_RENDER_SCALE
 from avatar import load_avatar, render_avatar
 
 
@@ -376,7 +376,12 @@ class Player:
         # (see game_config.py) so positions line up between editing and
         # playing, regardless of this window's actual size.
         self.CANVAS_RECT  = pygame.Rect(0, 0, GAME_WIDTH, GAME_HEIGHT)
-        self.game_surface = pygame.Surface((GAME_WIDTH, GAME_HEIGHT))
+        self._render_scale = GAME_RENDER_SCALE
+        self.game_surface = pygame.Surface((GAME_WIDTH * self._render_scale,
+                                            GAME_HEIGHT * self._render_scale),
+                                           flags=pygame.SRCALPHA)
+        self._render_canvas_rect = pygame.Rect(0, 0, GAME_WIDTH * self._render_scale,
+                                               GAME_HEIGHT * self._render_scale)
 
     def _log(self, msg, level="info", jump_target=None):
         print(f"[{level}] {msg}")
@@ -568,13 +573,13 @@ class Player:
     def _draw_loading_overlay(self):
         surf = self.game_surface
         surf.fill(self.world.loading_screen_bg)
-        font = pygame.font.SysFont("Segoe UI", 28, bold=True)
+        font = pygame.font.SysFont("Segoe UI", 28 * self._render_scale, bold=True)
         label = font.render(self.world.loading_screen_text, True, (255, 255, 255))
         cx, cy = surf.get_width() // 2, surf.get_height() // 2
         surf.blit(label, (cx - label.get_width() // 2, cy - label.get_height() // 2 - 20))
         dur = max(0.01, getattr(self, "_scene_switch_delay", 1.0))
         prog = min(1.0, getattr(self, "_scene_switch_timer", 0.0) / dur)
-        bar_w, bar_h = 300, 8
+        bar_w, bar_h = 300 * self._render_scale, 8 * self._render_scale
         bx, by = cx - bar_w // 2, cy + 20
         pygame.draw.rect(surf, (50, 50, 60), (bx, by, bar_w, bar_h), border_radius=4)
         pygame.draw.rect(surf, (0, 150, 255), (bx, by, int(bar_w * prog), bar_h), border_radius=4)
@@ -751,17 +756,27 @@ class Player:
         # Render the game at its fixed canvas resolution — identical
         # composition to what the Studio shows, just scaled to fit here.
         self.game_surface.fill((25, 25, 35))
-        self.renderer.draw_objects(self.game_surface, self.CANVAS_RECT,
-                                   self.world, None, dt=dt)
-        self._draw_letterbox(self.game_surface)
-        if getattr(self, "_scene_switch_pending", False):
-            self._draw_loading_overlay()
-        fx = getattr(self.world, "screen_fx", None)
-        if fx is not None:
-            fx.draw(self.game_surface, self.CANVAS_RECT)
+        render_scale = self._render_scale
+        render_vp = self._render_canvas_rect
+        old_zoom = self.renderer.zoom
+        self.renderer.zoom = old_zoom * render_scale
+        try:
+            import ui_objects as _ui_objects
+            _ui_objects.set_ui_render_scale(render_scale)
+            self.renderer.draw_objects(self.game_surface, render_vp,
+                                       self.world, None, dt=dt)
+            self._draw_letterbox(self.game_surface)
+            if getattr(self, "_scene_switch_pending", False):
+                self._draw_loading_overlay()
+            fx = getattr(self.world, "screen_fx", None)
+            if fx is not None:
+                fx.draw(self.game_surface, render_vp)
+        finally:
+            self.renderer.zoom = old_zoom
+            _ui_objects.set_ui_render_scale(1)
 
         dest_rect, scale = self._compute_letterbox_rect()
-        scaled = pygame.transform.scale(self.game_surface, dest_rect.size)
+        scaled = pygame.transform.smoothscale(self.game_surface, dest_rect.size)
         self.screen.blit(scaled, dest_rect.topleft)
 
         # "Esc to exit" hint anchored to the real window corner, always

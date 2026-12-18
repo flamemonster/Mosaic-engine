@@ -40,7 +40,7 @@ from ui import PANEL_DARK as UI_PANEL_DARK
 from ui import ACCENT_DARK as UI_ACCENT_DARK
 from ui import PANEL, BORDER, TEXT, TEXT_DIM, BTN, BTN_HOVER, ACCENT
 from scripting import ScriptRunner
-from game_config import GAME_WIDTH, GAME_HEIGHT
+from game_config import GAME_WIDTH, GAME_HEIGHT, GAME_RENDER_SCALE
 from networking import NetworkManager
 from build_starter import build_world as build_starter_world
 from build_starter import render_thumbnail as render_starter_thumbnail
@@ -198,7 +198,12 @@ class Engine:
         # ALL world/UI/camera math happens against this rect, never against
         # the actual (panel-constrained, resizable) viewport directly.
         self.CANVAS_RECT  = pygame.Rect(0, 0, GAME_WIDTH, GAME_HEIGHT)
-        self.game_surface = pygame.Surface((GAME_WIDTH, GAME_HEIGHT))
+        self._render_scale = GAME_RENDER_SCALE
+        self.game_surface = pygame.Surface((GAME_WIDTH * self._render_scale,
+                                            GAME_HEIGHT * self._render_scale),
+                                           flags=pygame.SRCALPHA)
+        self._render_canvas_rect = pygame.Rect(0, 0, GAME_WIDTH * self._render_scale,
+                                               GAME_HEIGHT * self._render_scale)
 
         # Initialize OS clipboard access (needed for Ctrl+C/V in the script
         # editor to actually reach the real Windows/Mac/Linux clipboard,
@@ -2609,14 +2614,14 @@ class Engine:
         / world.loading_bg from a script before calling load_scene()."""
         surf = self.game_surface
         surf.fill(self.world.loading_screen_bg)
-        font = pygame.font.SysFont("Segoe UI", 28, bold=True)
+        font = pygame.font.SysFont("Segoe UI", 28 * self._render_scale, bold=True)
         label = font.render(self.world.loading_screen_text, True, (255, 255, 255))
         cx, cy = surf.get_width() // 2, surf.get_height() // 2
         surf.blit(label, (cx - label.get_width() // 2, cy - label.get_height() // 2 - 20))
 
         dur = max(0.01, getattr(self, "_scene_switch_delay", 1.0))
         prog = min(1.0, getattr(self, "_scene_switch_timer", 0.0) / dur)
-        bar_w, bar_h = 300, 8
+        bar_w, bar_h = 300 * self._render_scale, 8 * self._render_scale
         bx, by = cx - bar_w // 2, cy + 20
         pygame.draw.rect(surf, (50, 50, 60), (bx, by, bar_w, bar_h), border_radius=4)
         pygame.draw.rect(surf, (0, 150, 255), (bx, by, int(bar_w * prog), bar_h), border_radius=4)
@@ -2854,27 +2859,40 @@ class Engine:
         # This is the same surface/size the Launcher renders to, so anything
         # placed here lines up exactly when played outside the Studio.
         self.game_surface.fill(BG_COLOR)
-        self.renderer.draw_grid(self.game_surface, self.CANVAS_RECT, self.world.grid_size)
-        self.renderer.draw_objects(self.game_surface, self.CANVAS_RECT, self.world,
-                                   self.world.selected if not self.is_playing else None,
-                                   dt=dt,
-                                   selected_comp=(self.world._selected_comp
-                                                  if not self.is_playing else None),
-                                   editor_mode=not self.is_playing)
-        if self.is_playing:
-            self.renderer.draw_play_overlay(self.game_surface, self.CANVAS_RECT)
-        self._draw_letterbox(self.game_surface)
-        if self._scene_switch_pending:
-            self._draw_loading_overlay()
-        if self.is_playing:
-            fx = getattr(self.world, "screen_fx", None)
-            if fx is not None:
-                fx.draw(self.game_surface, self.CANVAS_RECT)
+        # Draw at 2x pixel density while retaining the original logical canvas
+        # coordinates. Temporarily scale camera zoom and the viewport rect;
+        # restore zoom immediately so editor navigation/input remain unchanged.
+        render_scale = self._render_scale
+        render_vp = self._render_canvas_rect
+        old_zoom = self.renderer.zoom
+        self.renderer.zoom = old_zoom * render_scale
+        try:
+            import ui_objects as _ui_objects
+            _ui_objects.set_ui_render_scale(render_scale)
+            self.renderer.draw_grid(self.game_surface, render_vp, self.world.grid_size)
+            self.renderer.draw_objects(self.game_surface, render_vp, self.world,
+                                       self.world.selected if not self.is_playing else None,
+                                       dt=dt,
+                                       selected_comp=(self.world._selected_comp
+                                                      if not self.is_playing else None),
+                                       editor_mode=not self.is_playing)
+            if self.is_playing:
+                self.renderer.draw_play_overlay(self.game_surface, render_vp)
+            self._draw_letterbox(self.game_surface)
+            if self._scene_switch_pending:
+                self._draw_loading_overlay()
+            if self.is_playing:
+                fx = getattr(self.world, "screen_fx", None)
+                if fx is not None:
+                    fx.draw(self.game_surface, render_vp)
+        finally:
+            self.renderer.zoom = old_zoom
+            _ui_objects.set_ui_render_scale(1)
 
-        # ── Scale the canvas to fit the viewport panel, letterboxed ───────────
+        # ── Downsample the high-density canvas to the viewport ────────────────
         dest_rect, scale = self._compute_letterbox_rect()
         pygame.draw.rect(self.screen, UI_PANEL_DARK, vp)   # letterbox bar color
-        scaled = pygame.transform.scale(self.game_surface, dest_rect.size)
+        scaled = pygame.transform.smoothscale(self.game_surface, dest_rect.size)
         self.screen.blit(scaled, dest_rect.topleft)
 
         # Outline the actual game canvas edge distinctly from the panel area,
